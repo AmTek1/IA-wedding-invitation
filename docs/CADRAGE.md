@@ -18,7 +18,7 @@ Objectif de ce cadrage : poser des fondations **simples, maintenables, évolutiv
 | Style | CSS natif découpé en 4 fichiers, **variables CSS** (jetons) pilotées par `<html lang>`, **propriétés logiques** (`margin-inline`…) | Une seule palette claire ; aucun style manipulé en JS |
 | Comportement | JavaScript natif en **modules ES** (`<script type="module">`), un module par fonctionnalité | Lisible, isolé, sans outil |
 | Contenu | `content/config.json` (faits : date ISO + fuseau, lieu, URL carte, endpoint RSVP) + `content/i18n/<langue>.json` (textes des autres langues, clés hiérarchiques `rsvp.title`) | Le texte ne vit jamais dans le JS |
-| Médias | AVIF + WebP en 2–3 tailles via `<picture>`/`srcset`, polices **woff2 auto-hébergées** (2–3 familles OFL) | Budget < 1,5 Mo, pas d'appel à Google (RGPD) |
+| Médias | AVIF (480 / 640 / 819 px) + repli JPEG via `<picture>`/`srcset`, produits avec `sips` (macOS, sans installation) ; polices **woff2 auto-hébergées** (EB Garamond, Jost, Pinyon Script) | Budget < 1,5 Mo, pas d'appel à Google (RGPD) |
 | RSVP | Service externe derrière une petite interface `submitRsvp(data)` (voir décision D4) | Changer de service = changer un seul module |
 | Publication | GitHub Actions → GitHub Pages, publiant **uniquement le dossier `site/`** | `docs/` et `tools/` ne sont pas exposés en ligne |
 | Qualité | Recette manuelle guidée + Lighthouse ; option CI légère (validation HTML, liens) plus tard | Pas de complexité tant qu'elle n'est pas utile |
@@ -36,13 +36,14 @@ IA-wedding-invitation/
 ├── site/                      ← seul dossier publié sur GitHub Pages
 │   ├── index.html             page unique, texte en langue principale
 │   ├── css/
+│   │   ├── fonts.css          déclarations @font-face des polices auto-hébergées
 │   │   ├── tokens.css         couleurs, polices, espacements, courbes
 │   │   ├── base.css           reset, typo, accessibilité (focus), utilitaires
 │   │   ├── components.css     boutons, cartes, séparateurs, sélecteur de langue
 │   │   └── sections.css       hero, histoire, décompte, programme, infos, rsvp, pied
 │   ├── js/
 │   │   ├── main.js            point d'entrée : charge config, lance les modules
-│   │   ├── i18n.js            langue, data-i18n, Intl
+│   │   ├── i18n.js            sélecteur FR/EN, data-i18n, ?lang=, Intl
 │   │   ├── countdown.js       décompte, états avant / jour J / après
 │   │   ├── calendar.js        « Ajouter à mon agenda » (.ics + Google Agenda)
 │   │   ├── motion.js          révélations au défilement, apparitions séquentielles, parallaxe légère
@@ -51,13 +52,15 @@ IA-wedding-invitation/
 │   │   ├── config.json
 │   │   └── i18n/en.json
 │   ├── assets/
-│   │   ├── img/               images optimisées (AVIF/WebP, plusieurs tailles)
+│   │   ├── img/               aquarelles optimisées (AVIF + JPEG), blason.svg, sceau.svg, ruban.svg
 │   │   ├── fonts/             woff2 + licences OFL
 │   │   └── og/                image d'aperçu de partage 1200×630
-│   └── favicon.svg
+│   ├── favicon.svg
+│   └── styleguide.html        page de référence du style (noindex, non liée)
 ├── assets-src/                images sources haute définition (non publiées ; ou hors dépôt si lourdes)
 ├── tools/
-│   └── optimize-images.sh     conversion AVIF/WebP en local (outil installé une fois)
+│   ├── grade-watercolor.swift harmonisation colorimétrique des aquarelles (Core Image)
+│   └── optimize-images.sh     versions web AVIF + JPEG avec sips
 ├── docs/
 │   ├── ANALYSE_REFERENCE.md
 │   ├── CADRAGE.md             ce document, une fois validé
@@ -105,7 +108,7 @@ Légende : **M** = indispensable (V1), **S** = souhaitable, **C** = bonus. *Réf
 
 ## 4. Améliorations par rapport à la référence
 
-**Performance** : poids total ≤ 1,5 Mo (contre ~26 Mo) ; images AVIF/WebP multi-tailles, image du hero chargée en priorité ; dimensions `width/height` partout (pas de sauts de mise en page) ; polices auto-hébergées et réduites ; aucune animation permanente (pas de canvas).
+**Performance** : poids total ≤ 1,5 Mo (contre ~26 Mo) ; images AVIF multi-tailles (repli JPEG), image du hero chargée en priorité ; dimensions `width/height` partout (pas de sauts de mise en page) ; polices auto-hébergées et réduites ; aucune animation permanente (pas de canvas).
 
 **Robustesse / bugs corrigés** : pas de code mort ; cascade du programme réellement jouée ; `100svh` au lieu de `100vh` sur mobile ; `textContent`/`<template>` au lieu de `innerHTML`.
 
@@ -132,7 +135,7 @@ Chaque lot se termine par une **démo sur l'URL GitHub Pages** et une validation
 | **2 — Maquette statique** | Toutes les sections M/S en HTML/CSS, langue principale, contenu réel ou provisoire, mobile d'abord (360 / 768 / 1280 px) | Site complet lisible sans JS |
 | **3 — Mouvement** | Apparition séquentielle du hero et des prénoms, révélations au défilement, transitions entre sections, parallaxe légère, mouvement réduit (voir « Principes de mouvement ») | Animations lentes et fluides sur mobile, aucun mouvement permanent |
 | **4 — Décompte & agenda** | Décompte (avant / jour J / après), `.ics` + Google Agenda | Testé en changeant la date dans `config.json` |
-| **5 — Multilingue** | `i18n.js`, JSON des autres langues, sélecteur, `Intl`, RTL si arabe | Bascule sans rechargement, `?lang=` fonctionne |
+| **5 — Anglais** | `i18n.js` + `en.json`, sélecteur FR/EN discret en haut à droite, `?lang=en` partageable | Bascule sans rechargement, relecture de la traduction |
 | **6 — RSVP** | Service choisi (D4), formulaire, validation, anti-spam, RGPD, test de bout en bout | Réponse de test reçue dans le tableur/la boîte |
 | **7 — Médias, partage, perf** | Visuels définitifs optimisés, image OG, favicon, Lighthouse | Lighthouse mobile ≥ 90 / 95 / 95 / 90, ≤ 1,5 Mo |
 | **8 — Recette & lancement** | Checklist `docs/RECETTE.md` (navigateurs, clavier, contrastes, aucune donnée perso dans le code), relecture des textes, envoi d'un lien test à 2–3 proches | Feu vert pour l'envoi des invitations |
@@ -168,6 +171,15 @@ Ma recommandation est indiquée pour chaque point ; il suffit de confirmer ou co
 | 2026-12-04 | D3 | **Un seul thème clair**, pas de mode sombre | `theme-boot.js`, `theme.js`, `decor.js` (canvas) retirés ; F15 et F17 abandonnées ; `reveal.js` devient `motion.js` |
 | 2026-12-04 | D4 | **Google Apps Script → Google Sheets** | Lot 6 : script Google à déployer, envoi en POST `text/plain` (contourne CORS) |
 | 2026-12-04 | D7 | **Lien privé, non indexé** | `<meta name="robots" content="noindex, nofollow">` (pas de `robots.txt` bloquant : il empêcherait les moteurs de lire la consigne noindex) ; dépôt public sans donnée sensible |
+| 2026-12-04 | — | **Monogramme : initiales I & A** (I à gauche) | Blason et sceau dessinés en SVG, initiales posées en HTML (Pinyon Script) |
+| 2026-12-04 | — | **Lot 1 validé** : polices, palette, blason I & A, sceau, ruban, aquarelles harmonisées | Page de référence `site/styleguide.html` ; passage au lot 2 |
+| 2026-12-04 | D1 bis | ~~Bilingue sur la même page~~ → **annulé** : retour au **sélecteur de langue FR/EN en haut à droite** | `i18n.js` et `en.json` rétablis |
+| 2026-12-04 | D8 | **Sections V1** : ouverture, hero, décompte + agenda, programme (mairie 11 h, arrivée 10 h 30 ; cocktail 13 h), lieu + accès (métro 8 Charenton – Écoles, parking Place de Valois), RSVP, pied de page | Pas d'histoire, dress code, hébergement, liste de mariage, FAQ |
+| 2026-12-04 | D5 | **RSVP par foyer** : nom (obligatoire), présence (obligatoire), adultes, enfants, régime/allergies, message ; remerciement à l'écran ; date limite 20 déc. 2026 (à confirmer) | Pas de plafond d'invités, pas d'e-mail de confirmation |
+| 2026-12-04 | D6 | **Pas de liens personnalisés** | Tout le monde est invité à tout |
+| 2026-12-04 | D10 | **Contact et compte Google : l'adresse dédiée au mariage** (voir questionnaire) | Affichée sur le site ; tableur RSVP sur ce compte |
+| 2026-12-04 | — | **Diffusion par WhatsApp et SMS**, aperçu = aquarelle de la façade | Image Open Graph 1200 × 630 JPEG < 300 Ko, URL absolue |
+| 2026-12-04 | D9 bis | **Envoi avancé au sam. 5 déc. 2026** ; date limite RSVP **20 déc.** confirmée ; mention RGPD d'une ligne validée ; lieu du cocktail à confirmer | Périmètre du 5 réduit à l'essentiel, le reste après l'envoi |
 | 2026-12-04 | D9 | **Envoi des invitations mi-décembre (cible mar. 15 déc. 2026)** | Rétroplanning serré ; périmètre V1 réduit à l'essentiel, enrichissements après l'envoi |
 | 2026-12-04 | D2 | **Concept « Parisian Old Money — Winter Wedding »** (voir ci-dessous) | Piste « Aquarelle & papeterie » validée : aquarelles hivernales de la mairie, prénoms calligraphiés, écran d'ouverture automatique, blason-monogramme |
 
@@ -219,27 +231,32 @@ Après trois déclinaisons graphiques jugées trop sobres, le PO oriente vers un
 - **Prénoms calligraphiés** (validé) : grands prénoms manuscrits légèrement inclinés, informations en capitales serif espacées.
 - **Écran d'ouverture automatique** (validé) : enveloppe, ruban et sceau ; à l'arrivée le calque se soulève seul en 2–3 s, lien « passer », joué une fois par visite, simple fondu si `prefers-reduced-motion`.
 
-### Calendrier (D9, 2026-12-04)
+### Lot 1 — notes techniques
 
-Envoi des invitations : **mi-décembre** → cible **mardi 15 décembre 2026**, soit ~11 jours à partir du cadrage. Le lien restant identique après l'envoi, le site pourra être enrichi ensuite ; seuls l'invitation elle-même et le RSVP doivent être parfaits le jour de l'envoi.
+- **AVIF limité à 1023 px de côté** : au-delà, `sips` produit un AVIF découpé en tuiles (« grid ») que Chrome décode mais n'affiche pas. Les aquarelles (portrait 4:5) sont donc servies jusqu'à 819 × 1023 px, suffisant pour une aquarelle, y compris sur écran haute densité. Un seul JPEG de repli (819 px, ≈ 250 Ko).
+- **Harmonisation** : désaturation ciblée des bleus (−38 %), légère désaturation globale (−6 %), réchauffement très léger. Réglages dans `tools/grade-watercolor.swift`. Harmonisation et blason **validés par le PO le 2026-12-04** ; version « avant » supprimée.
+- **Poids** : polices ≈ 124 Ko ; aquarelle du hero 57–135 Ko selon l'écran.
+- **Aperçu local** : macOS refuse à un serveur lancé depuis l'application l'accès au dossier Documents ; l'aperçu se fait sur une copie du site hors de Documents, ou par le Terminal de l'utilisateur.
+
+### Calendrier (D9, révisé le 2026-12-04)
+
+Envoi des invitations avancé au **samedi 5 décembre 2026** (initialement mi-décembre). Date limite de réponse : **dimanche 20 décembre 2026** (confirmée). Le site reste modifiable après l'envoi sans changer le lien : seuls l'invitation, le formulaire de réponse et l'aperçu WhatsApp doivent être parfaits le 5.
 
 | Dates | Étape |
 |---|---|
-| ven. 4 → lun. 7 déc. | Lot 0 (socle en ligne) + lot 1 (jetons, polices, blason, aquarelles optimisées) |
-| mar. 8 → jeu. 10 déc. | Lots 2–4 : page complète FR, mouvement, ouverture, décompte + agenda |
-| jeu. 10 → ven. 11 déc. | Lot 6 : RSVP Google Sheets testé de bout en bout ; **gel des textes FR** |
-| sam. 12 → dim. 13 déc. | Lot 5 (anglais) + lot 7 (performances, image de partage) |
-| lun. 14 déc. | Lot 8 : recette, envoi test à 2–3 proches, corrections |
-| **mar. 15 déc.** | **Envoi des invitations** |
-| après l'envoi | Enrichissements éventuels (histoire, FAQ, infos pratiques, bonus) |
-| dim. 10 janv. 2027 (proposé) | Date limite de réponse |
+| ven. 4 déc. | Lots 0 et 1 terminés ; lot 2 (page complète FR + EN) et lot 6 (RSVP) |
+| sam. 5 déc., matin | Mise en place du tableur Google par le PO (≈ 10 min guidées), test de bout en bout, aperçu WhatsApp, recette rapide |
+| **sam. 5 déc.** | **Envoi des invitations** |
+| 6 → 20 déc. | Enrichissements sans renvoyer le lien : lieu du cocktail, écran d'ouverture animé, décompte + agenda, finitions |
+| dim. 20 déc. 2026 | Date limite de réponse |
 | sam. 23 janv. 2027 | Mariage ; le site passe en mode « souvenir » |
 
-**Périmètre V1 (indispensable au 15 décembre)** : écran d'ouverture, hero (aquarelle, blason, prénoms), décompte + ajout à l'agenda, programme de la journée, lieu (adresse, itinéraire), RSVP, pied de page. Anglais si des invités anglophones reçoivent l'invitation dès le 15. Le reste peut suivre après l'envoi sans renvoyer de lien.
+**Périmètre au 5 décembre (indispensable)** : hero (aquarelle, blason, prénoms), programme (mairie 11 h, arrivée 10 h 30 ; cocktail 13 h, lieu « communiqué prochainement »), lieu et accès, RSVP fonctionnel, sélecteur FR/EN, pied de page, aperçu WhatsApp/SMS.
+**Livré si le temps le permet, sinon après l'envoi** : écran d'ouverture animé, décompte, ajout à l'agenda, animations de défilement.
 
-**Dépendances PO** : prénoms et initiales, programme de la journée (y a-t-il une suite après la mairie ?), champs et date limite du RSVP, adresse de contact dédiée, compte Google pour le tableur RSVP — à fournir au plus tard le **mardi 8 décembre**.
+**Points ouverts** : lieu du cocktail (à confirmer, ajout après l'envoi) ; nom de domaine (en réflexion — GitHub Pages redirige l'adresse github.io vers un domaine personnalisé ajouté plus tard, à vérifier au moment de l'ajout).
 
-Restent à arbitrer : D5 (champs RSVP, date limite), D6 (liens personnalisés), D8 (sections), D10 (adresse de contact), D11 (zéro build, recommandé).
+**RGPD** : une ligne discrète sous le bouton d'envoi du formulaire, sans case à cocher — « Vos réponses servent uniquement à l'organisation du mariage et seront supprimées ensuite. » (validé le 2026-12-04).
 
 ---
 

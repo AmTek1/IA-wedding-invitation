@@ -13,9 +13,10 @@
   --sage: #9AA58A;
   --winter-sky: #C9D0D2;
 
-  /* Polices (les polices définitives seront auto-hébergées au lot 1) */
-  --font-serif: "EB Garamond", Garamond, "Times New Roman", serif;
-  --font-sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+  /* Polices (déclarées dans fonts.css) */
+  --font-serif: "EB Garamond", Garamond, "Times New Roman", serif;   /* textes, capitales */
+  --font-sans: "Jost", "Helvetica Neue", Arial, sans-serif;          /* informations pratiques */
+  --font-script: "Pinyon Script", "Snell Roundhand", cursive;        /* prénoms, monogramme */
 
   /* Espacements et mouvement */
   --gutter: clamp(1.25rem, 4vw, 3rem);

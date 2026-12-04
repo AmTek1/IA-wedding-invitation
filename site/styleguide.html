@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Référence du style — Invitation I &amp; A</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/pinyon-script.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* Mise en page propre à cette page de travail (non utilisée sur le site) */
+    .sg { max-width: 64rem; margin-inline: auto; padding: 4rem var(--gutter) 6rem; }
+    .sg h1 { font-weight: 400; font-size: 2rem; margin: 0.5rem 0 0; }
+    .sg h2 { font-weight: 400; font-style: italic; font-size: 1.6rem; margin: 5rem 0 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--champagne); }
+    .sg .lead { color: var(--taupe-dark); max-width: 40rem; }
+    .sg-grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+    .sg-swatch { margin: 0; font-family: var(--font-sans); font-size: 0.8125rem; color: var(--taupe-dark); }
+    .sg-swatch > div { height: 5rem; margin-bottom: 0.6rem; border: 1px solid rgba(37, 37, 34, 0.08); }
+    .sg-swatch strong { display: block; font-weight: 400; color: var(--anthracite); font-size: 0.9375rem; }
+    .sg-label { display: block; margin-bottom: 0.4rem; font-family: var(--font-sans); font-size: 0.75rem; color: var(--taupe-dark); }
+    .sg-type > div { margin-bottom: 2.5rem; }
+    .sg-center { text-align: center; }
+    .sg-figure { margin: 0; }
+    .sg-figure img { display: block; width: 100%; height: auto; }
+    .sg-figure figcaption { margin-top: 0.6rem; font-family: var(--font-sans); font-size: 0.8125rem; color: var(--taupe-dark); text-align: center; }
+    .sg-ornaments { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); align-items: center; text-align: center; }
+    .sg-seal { position: relative; width: 7.5rem; margin-inline: auto; }
+    .sg-seal img { display: block; width: 100%; }
+    .sg-seal span { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-script); font-size: 1.6rem; color: #6B5932; }
+    .sg-ribbon { display: block; width: 100%; height: 2.25rem; }
+    /* Aperçu du hero : l'aquarelle se fond dans le papier */
+    .sg-hero { text-align: center; }
+    .sg-hero picture { display: block; max-width: 34rem; margin-inline: auto; -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent); mask-image: linear-gradient(to bottom, #000 70%, transparent); }
+    .sg-hero picture img { display: block; width: 100%; height: auto; }
+    .sg-hero .monogram { margin-top: -3rem; --monogram-size: 9rem; }
+    .sg-hero .names { margin-top: 1.5rem; transform: rotate(-3deg); }
+  </style>
+</head>
+<body>
+  <main class="sg">
+    <p class="eyebrow">Lot 1 · Identité visuelle</p>
+    <h1>Référence du style</h1>
+    <p class="lead">Page de travail, non liée depuis l'invitation. Elle rassemble les éléments validés pour l'intégration : palette, typographies, blason, ornements, boutons et aquarelles.</p>
+
+    <h2>Aperçu de composition</h2>
+    <div class="sg-hero">
+      <picture>
+        <source type="image/avif" srcset="assets/img/mairie-facade-480.avif 480w, assets/img/mairie-facade-640.avif 640w, assets/img/mairie-facade-819.avif 819w" sizes="(min-width: 36rem) 34rem, 100vw">
+        <img src="assets/img/mairie-facade-819.jpg" width="819" height="1023" alt="Aquarelle de la façade de la mairie de Charenton-le-Pont sous la neige" fetchpriority="high">
+      </picture>
+      <div class="monogram">
+        <img src="assets/img/blason.svg" alt="" width="240" height="240">
+        <p class="monogram__initials">I<span>&amp;</span>A</p>
+      </div>
+      <p class="eyebrow" style="margin-top: 2rem;">Ont la joie de vous annoncer leur mariage</p>
+      <h3 class="names">Prénom<span class="names__amp">&amp;</span>Prénom</h3>
+      <div class="separator" aria-hidden="true"><span></span></div>
+      <p class="caps">Samedi 23 janvier 2027 · Onze heures</p>
+      <p style="margin: 0.5rem 0 0; font-style: italic; color: var(--taupe-dark);">Mairie de Charenton-le-Pont</p>
+    </div>
+
+    <h2>Palette</h2>
+    <div class="sg-grid">
+      <figure class="sg-swatch"><div style="background: var(--ivory)"></div><strong>Ivoire</strong>#F7F4ED · fond</figure>
+      <figure class="sg-swatch"><div style="background: var(--anthracite)"></div><strong>Anthracite</strong>#252522 · texte · 14:1</figure>
+      <figure class="sg-swatch"><div style="background: var(--olive)"></div><strong>Olive profond</strong>#535B49 · accent · 6,5:1</figure>
+      <figure class="sg-swatch"><div style="background: var(--taupe-dark)"></div><strong>Taupe foncé</strong>#6F665A · texte secondaire · 5,1:1</figure>
+      <figure class="sg-swatch"><div style="background: var(--taupe)"></div><strong>Taupe</strong>#A49A8B · filets, grands ornements · 2,5:1</figure>
+      <figure class="sg-swatch"><div style="background: var(--champagne)"></div><strong>Champagne</strong>#D6C6AC · filets, blason · décoratif</figure>
+      <figure class="sg-swatch"><div style="background: var(--sage)"></div><strong>Sauge</strong>#9AA58A · ruban · décoratif</figure>
+      <figure class="sg-swatch"><div style="background: var(--winter-sky)"></div><strong>Ciel d'hiver</strong>#C9D0D2 · lavis · décoratif</figure>
+    </div>
+    <p class="lead" style="margin-top: 1.5rem; font-size: 0.9375rem;">Ratios de contraste mesurés sur l'ivoire. Seules les teintes à 4,5:1 ou plus servent au texte courant (norme d'accessibilité WCAG AA).</p>
+
+    <h2>Typographies</h2>
+    <div class="sg-type">
+      <div class="sg-center">
+        <span class="sg-label">Prénoms — Pinyon Script</span>
+        <p class="names">Prénom<span class="names__amp">&amp;</span>Prénom</p>
+      </div>
+      <div class="sg-center">
+        <span class="sg-label">Surtitre — Jost léger, capitales espacées</span>
+        <p class="eyebrow">Ont la joie de vous convier</p>
+      </div>
+      <div class="sg-center">
+        <span class="sg-label">Informations — EB Garamond, capitales espacées</span>
+        <p class="caps">Samedi 23 janvier 2027 · Onze heures</p>
+      </div>
+      <div>
+        <span class="sg-label">Titre de section — EB Garamond italique</span>
+        <p style="margin: 0; font-style: italic; font-size: clamp(2rem, 5vw, 2.75rem); line-height: 1.2;">Le programme de la journée</p>
+      </div>
+      <div>
+        <span class="sg-label">Texte courant — EB Garamond</span>
+        <p style="margin: 0; max-width: 36rem;">Texte d'exemple : nous serions heureux de vous compter parmi nous pour célébrer notre union. Les textes définitifs seront rédigés au lot 2.</p>
+      </div>
+      <div>
+        <span class="sg-label">Informations pratiques — Jost</span>
+        <p style="margin: 0; font-family: var(--font-sans); font-weight: 300; font-size: 1rem; max-width: 36rem;">Texte d'exemple : adresse, accès en transports et date limite de réponse seront renseignés au lot 2.</p>
+      </div>
+    </div>
+
+    <h2>Blason-monogramme et ornements</h2>
+    <div class="sg-ornaments">
+      <div>
+        <div class="monogram">
+          <img src="assets/img/blason.svg" alt="" width="240" height="240">
+          <p class="monogram__initials">I<span>&amp;</span>A</p>
+        </div>
+        <span class="sg-label" style="margin-top: 0.75rem;">Blason I &amp; A</span>
+      </div>
+      <div>
+        <div class="sg-seal">
+          <img src="assets/img/sceau.svg" alt="" width="120" height="120">
+          <span>IA</span>
+        </div>
+        <span class="sg-label" style="margin-top: 0.75rem;">Sceau de cire (écran d'ouverture)</span>
+      </div>
+      <div>
+        <img class="sg-ribbon" src="assets/img/ruban.svg" alt="">
+        <span class="sg-label" style="margin-top: 0.75rem;">Ruban de soie sauge</span>
+        <div class="separator" aria-hidden="true"><span></span></div>
+        <span class="sg-label">Séparateur</span>
+      </div>
+    </div>
+
+    <h2>Boutons et liens</h2>
+    <div class="sg-center" style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; align-items: center;">
+      <a class="button" href="#">Répondre à l'invitation</a>
+      <a class="button button--plain" href="#">Ajouter à mon agenda</a>
+      <a class="link" href="#">Voir l'itinéraire</a>
+    </div>
+
+    <h2>Aquarelle de la façade (hero)</h2>
+    <p class="lead">Version harmonisée, validée le 4 décembre 2026 : bleus du ciel adoucis vers le gris perle, ensemble très légèrement réchauffé.</p>
+    <figure class="sg-figure" style="max-width: 34rem; margin-inline: auto;">
+      <picture>
+        <source type="image/avif" srcset="assets/img/mairie-facade-480.avif 480w, assets/img/mairie-facade-640.avif 640w, assets/img/mairie-facade-819.avif 819w" sizes="(min-width: 36rem) 34rem, 100vw">
+        <img src="assets/img/mairie-facade-819.jpg" width="819" height="1023" alt="Aquarelle de la façade de la mairie de Charenton-le-Pont sous la neige" loading="lazy">
+      </picture>
+    </figure>
+
+    <h2>Vue du jardin (section « Lieu »)</h2>
+    <figure class="sg-figure" style="max-width: 34rem; margin-inline: auto;">
+      <picture>
+        <source type="image/avif" srcset="assets/img/mairie-jardin-480.avif 480w, assets/img/mairie-jardin-640.avif 640w, assets/img/mairie-jardin-819.avif 819w" sizes="(min-width: 36rem) 34rem, 100vw">
+        <img src="assets/img/mairie-jardin-819.jpg" width="819" height="1023" alt="Aquarelle de la mairie et de son jardin sous la neige" loading="lazy">
+      </picture>
+      <figcaption>Version harmonisée</figcaption>
+    </figure>
+  </main>
+</body>
+</html>

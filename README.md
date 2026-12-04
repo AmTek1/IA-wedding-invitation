@@ -29,7 +29,8 @@ Chaque `push` sur `main` publie le dossier `site/` sur GitHub Pages (workflow `.
 
 Prérequis, une seule fois : sur GitHub, *Settings → Pages → Build and deployment → Source : **GitHub Actions***.
 
-Adresse du site : <https://amtek1.github.io/I-A-wedding-invitation/>
+- Dépôt : <https://github.com/AmTek1/IA-wedding-invitation>
+- Adresse du site : <https://amtek1.github.io/IA-wedding-invitation/>
 
 ## Documentation
 
