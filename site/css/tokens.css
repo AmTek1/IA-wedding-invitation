@@ -1,0 +1,24 @@
+/* Jetons de design : la seule source des couleurs, polices et espacements.
+   Palette « Aquarelle & papeterie » — voir docs/CADRAGE.md. */
+:root {
+  /* Couleurs de texte et de fond (contrastes AA vérifiés sur --ivory) */
+  --ivory: #F7F4ED;        /* fond */
+  --anthracite: #252522;   /* texte principal (14:1) */
+  --taupe-dark: #6F665A;   /* texte secondaire (5,1:1) */
+  --olive: #535B49;        /* accent : monogramme, boutons, liens (6,5:1) */
+
+  /* Couleurs décoratives : filets, ornements, lavis — jamais pour du texte */
+  --champagne: #D6C6AC;
+  --taupe: #A49A8B;
+  --sage: #9AA58A;
+  --winter-sky: #C9D0D2;
+
+  /* Polices (les polices définitives seront auto-hébergées au lot 1) */
+  --font-serif: "EB Garamond", Garamond, "Times New Roman", serif;
+  --font-sans: "Jost", "Helvetica Neue", Arial, sans-serif;
+
+  /* Espacements et mouvement */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-slow: 1600ms;
+}

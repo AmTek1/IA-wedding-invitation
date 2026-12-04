@@ -1,0 +1,17 @@
+# Système
+.DS_Store
+Thumbs.db
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+
+# Divers
+*.log
+.env
+.env.*
+node_modules/
+
+# Réglages locaux de Claude Code
+.claude/settings.local.json
