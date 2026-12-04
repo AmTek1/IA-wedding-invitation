@@ -5,19 +5,215 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#F7F4ED">
-  <title>Invitation — 23 janvier 2027</title>
-  <meta name="description" content="Invitation au mariage du 23 janvier 2027 à Charenton-le-Pont.">
+  <title>Inès &amp; Amine — 23 janvier 2027</title>
+  <meta name="description" content="Inès et Amine ont le bonheur de vous convier à leur mariage, le samedi 23 janvier 2027 à Charenton-le-Pont.">
+
+  <!-- Aperçu du lien (WhatsApp, SMS, réseaux) : les URL doivent être absolues -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:title" content="Inès &amp; Amine — 23 janvier 2027">
+  <meta property="og:description" content="Ont le bonheur de vous convier à leur mariage · Charenton-le-Pont">
+  <meta property="og:url" content="https://amtek1.github.io/IA-wedding-invitation/">
+  <meta property="og:image" content="https://amtek1.github.io/IA-wedding-invitation/assets/og/apercu.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Aquarelle de la mairie de Charenton-le-Pont sous la neige">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/pinyon-script.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
-  <main class="soon">
-    <p class="soon__eyebrow" lang="en">Save the date</p>
-    <p class="soon__date"><time datetime="2027-01-23T11:00:00+01:00">23 · I · 2027</time></p>
-    <div class="soon__rule" aria-hidden="true"></div>
-    <p class="soon__place">Charenton-le-Pont</p>
-    <p class="soon__note">L'invitation arrive bientôt.</p>
+  <a class="skip-link" href="#rsvp" data-i18n="nav.skip">Aller au formulaire de réponse</a>
+
+  <!-- Sélecteur de langue -->
+  <nav class="lang-switch" aria-label="Langue / Language">
+    <button type="button" data-lang="fr" lang="fr" aria-pressed="true">FR</button>
+    <span aria-hidden="true">·</span>
+    <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="monogram hero__monogram">
+      <img src="assets/img/blason.svg" alt="" width="240" height="240">
+      <p class="monogram__initials" aria-hidden="true">I<span>&amp;</span>A</p>
+    </div>
+    <picture class="hero__art">
+      <source type="image/avif"
+        srcset="assets/img/mairie-facade-480.avif 480w, assets/img/mairie-facade-640.avif 640w, assets/img/mairie-facade-819.avif 819w"
+        sizes="(min-width: 46rem) 46rem, 100vw">
+      <img src="assets/img/mairie-facade-819.jpg" width="819" height="1023" fetchpriority="high"
+        alt="Aquarelle de la façade de la mairie de Charenton-le-Pont sous la neige"
+        data-i18n-attr="alt:hero.imageAlt">
+    </picture>
+
+    <div class="hero__text">
+      <h1 class="names hero__names">Inès<span class="names__amp">&amp;</span>Amine</h1>
+      <p class="hero__invite" data-i18n="hero.invite">ont le bonheur de vous convier à leur mariage</p>
+      <div class="separator hero__sep" aria-hidden="true"><span></span></div>
+      <p class="caps hero__date"><time datetime="2027-01-23T11:00:00+01:00" data-i18n="hero.date">Samedi 23 janvier 2027</time></p>
+      <p class="hero__place">Charenton-le-Pont</p>
+      <a class="button hero__cta" href="#rsvp" data-i18n="hero.cta">Répondre à l'invitation</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ PROGRAMME ============ -->
+    <section class="section" id="programme" aria-labelledby="programme-title">
+      <p class="eyebrow" data-i18n="program.eyebrow">Le programme</p>
+      <h2 class="section__title" id="programme-title" data-i18n="program.title">Samedi 23 janvier</h2>
+
+      <ol class="timeline">
+        <li class="timeline__item">
+          <time class="timeline__time" datetime="2027-01-23T10:30:00+01:00" data-i18n="program.t1.time">10 h 30</time>
+          <div>
+            <h3 class="timeline__title" data-i18n="program.t1.title">Accueil des invités</h3>
+            <p class="timeline__place" data-i18n="program.t1.place">Mairie de Charenton-le-Pont</p>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <time class="timeline__time" datetime="2027-01-23T11:00:00+01:00" data-i18n="program.t2.time">11 h 00</time>
+          <div>
+            <h3 class="timeline__title" data-i18n="program.t2.title">Cérémonie civile</h3>
+            <p class="timeline__place" data-i18n="program.t2.place">Échange des consentements</p>
+          </div>
+        </li>
+        <li class="timeline__item">
+          <time class="timeline__time" datetime="2027-01-23T13:00:00+01:00" data-i18n="program.t3.time">13 h 00</time>
+          <div>
+            <h3 class="timeline__title" data-i18n="program.t3.title">Cocktail</h3>
+            <p class="timeline__place" data-i18n="program.t3.place">Lieu communiqué prochainement</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ LIEU ============ -->
+    <section class="section section--place" id="lieu" aria-labelledby="lieu-title">
+      <p class="eyebrow" data-i18n="place.eyebrow">Le lieu</p>
+      <h2 class="section__title" id="lieu-title">Mairie de Charenton-le-Pont</h2>
+
+      <picture class="place__art">
+        <source type="image/avif"
+          srcset="assets/img/mairie-jardin-480.avif 480w, assets/img/mairie-jardin-640.avif 640w, assets/img/mairie-jardin-819.avif 819w"
+          sizes="(min-width: 32rem) 28rem, 100vw">
+        <img src="assets/img/mairie-jardin-819.jpg" width="819" height="1023" loading="lazy"
+          alt="Aquarelle de la mairie de Charenton-le-Pont et de son jardin sous la neige"
+          data-i18n-attr="alt:place.imageAlt">
+      </picture>
+
+      <address class="place__address">
+        48 rue de Paris<br>
+        94220 Charenton-le-Pont
+      </address>
+
+      <dl class="place__access">
+        <div>
+          <dt data-i18n="place.metroLabel">Métro</dt>
+          <dd data-i18n="place.metro">Ligne 8, station Charenton – Écoles</dd>
+        </div>
+        <div>
+          <dt data-i18n="place.parkingLabel">Parking</dt>
+          <dd data-i18n="place.parking">Place de Valois, 12 rue de la Mairie</dd>
+        </div>
+      </dl>
+
+      <a class="button button--plain" target="_blank" rel="noopener"
+        href="https://www.google.com/maps/search/?api=1&amp;query=Mairie+de+Charenton-le-Pont%2C+48+rue+de+Paris%2C+94220+Charenton-le-Pont"
+        data-i18n="place.directions">Voir l'itinéraire</a>
+    </section>
+
+    <!-- ============ RSVP ============ -->
+    <section class="section section--rsvp" id="rsvp" aria-labelledby="rsvp-title">
+      <p class="eyebrow" data-i18n="rsvp.eyebrow">Votre réponse</p>
+      <h2 class="section__title" id="rsvp-title" data-i18n="rsvp.title">Serez-vous des nôtres ?</h2>
+      <p class="rsvp__deadline" data-i18n="rsvp.deadline">Merci de répondre avant le 20 décembre 2026.</p>
+
+      <form class="rsvp" id="rsvp-form" novalidate>
+        <div class="field">
+          <label for="rsvp-name" data-i18n="rsvp.nameLabel">Nom et prénom</label>
+          <input id="rsvp-name" name="name" type="text" autocomplete="name" required maxlength="120"
+            aria-describedby="rsvp-name-error">
+          <p class="field__error" id="rsvp-name-error" hidden data-i18n="rsvp.errorName">Indiquez votre nom.</p>
+        </div>
+
+        <fieldset class="field">
+          <legend data-i18n="rsvp.attendLabel">Serez-vous présent(e) ?</legend>
+          <div class="choices">
+            <label><input type="radio" name="attending" value="oui" required> <span data-i18n="rsvp.attendYes">Avec joie</span></label>
+            <label><input type="radio" name="attending" value="non"> <span data-i18n="rsvp.attendNo">À regret, non</span></label>
+          </div>
+          <p class="field__error" id="rsvp-attending-error" hidden data-i18n="rsvp.errorAttending">Indiquez si vous serez présent(e).</p>
+        </fieldset>
+
+        <div class="rsvp__when-yes" id="rsvp-when-yes">
+          <div class="field-row">
+            <div class="field">
+              <label for="rsvp-adults" data-i18n="rsvp.adultsLabel">Adultes</label>
+              <input id="rsvp-adults" name="adults" type="number" inputmode="numeric" min="1" max="20" value="1">
+            </div>
+            <div class="field">
+              <label for="rsvp-children" data-i18n="rsvp.childrenLabel">Enfants</label>
+              <input id="rsvp-children" name="children" type="number" inputmode="numeric" min="0" max="20" value="0">
+            </div>
+          </div>
+          <p class="field__error" id="rsvp-count-error" hidden data-i18n="rsvp.errorCount">Vérifiez le nombre de personnes.</p>
+
+          <div class="field">
+            <label for="rsvp-diet" data-i18n="rsvp.dietLabel">Régime alimentaire ou allergies</label>
+            <input id="rsvp-diet" name="diet" type="text" maxlength="200"
+              placeholder="Végétarien, sans gluten…" data-i18n-attr="placeholder:rsvp.dietPlaceholder">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="rsvp-message" data-i18n="rsvp.messageLabel">Un mot pour les mariés</label>
+          <textarea id="rsvp-message" name="message" rows="3" maxlength="1000"></textarea>
+        </div>
+
+        <!-- Champ piège pour les robots : laissé vide par les humains -->
+        <div class="hp" aria-hidden="true">
+          <label for="rsvp-website">Site web</label>
+          <input id="rsvp-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <button class="button rsvp__submit" type="submit" data-i18n="rsvp.submit">Envoyer ma réponse</button>
+        <p class="rsvp__privacy" data-i18n="rsvp.privacy">Vos réponses servent uniquement à l'organisation du mariage et seront supprimées ensuite.</p>
+        <p class="rsvp__status" id="rsvp-status" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="rsvp__thanks" id="rsvp-thanks" hidden tabindex="-1">
+        <p class="names rsvp__thanks-title" data-i18n="rsvp.thanksTitle">Merci</p>
+        <p data-i18n="rsvp.thanksYes" id="rsvp-thanks-yes">Votre réponse est bien enregistrée. Nous avons hâte de vous retrouver le 23 janvier.</p>
+        <p data-i18n="rsvp.thanksNo" id="rsvp-thanks-no" hidden>Votre réponse est bien enregistrée. Vous nous manquerez ; merci de nous avoir prévenus.</p>
+      </div>
+    </section>
   </main>
+
+  <!-- ============ PIED DE PAGE ============ -->
+  <footer class="footer">
+    <div class="monogram footer__monogram">
+      <img src="assets/img/blason.svg" alt="" width="240" height="240">
+      <p class="monogram__initials" aria-hidden="true">I<span>&amp;</span>A</p>
+    </div>
+    <p class="caps footer__date">23 · I · 2027</p>
+    <p class="footer__contact">
+      <span data-i18n="footer.contact">Une question ? Écrivez-nous :</span>
+      <a class="link" id="contact-link" href="#" data-contact>ia.charenton27 [arobase] gmail.com</a>
+    </p>
+  </footer>
+
+  <noscript>
+    <p class="noscript">Le formulaire de réponse nécessite JavaScript. Vous pouvez aussi nous écrire : ia.charenton27 [arobase] gmail.com</p>
+  </noscript>
 </body>
 </html>

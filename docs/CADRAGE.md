@@ -17,7 +17,7 @@ Objectif de ce cadrage : poser des fondations **simples, maintenables, évolutiv
 | Structure | HTML5 sémantique, **une page** | Simple ; la langue principale est écrite directement dans le HTML → lisible sans JS, bon SEO/aperçu de partage |
 | Style | CSS natif découpé en 4 fichiers, **variables CSS** (jetons) pilotées par `<html lang>`, **propriétés logiques** (`margin-inline`…) | Une seule palette claire ; aucun style manipulé en JS |
 | Comportement | JavaScript natif en **modules ES** (`<script type="module">`), un module par fonctionnalité | Lisible, isolé, sans outil |
-| Contenu | `content/config.json` (faits : date ISO + fuseau, lieu, URL carte, endpoint RSVP) + `content/i18n/<langue>.json` (textes des autres langues, clés hiérarchiques `rsvp.title`) | Le texte ne vit jamais dans le JS |
+| Contenu | `content/config.js` (faits : date ISO + fuseau, endpoint RSVP, contact) + `content/en.js` / `content/fr.js` (textes, clés `rsvp.title`) — modules ES plutôt que JSON : chargés sans `fetch` | Le texte ne vit jamais dans le JS |
 | Médias | AVIF (480 / 640 / 819 px) + repli JPEG via `<picture>`/`srcset`, produits avec `sips` (macOS, sans installation) ; polices **woff2 auto-hébergées** (EB Garamond, Jost, Pinyon Script) | Budget < 1,5 Mo, pas d'appel à Google (RGPD) |
 | RSVP | Service externe derrière une petite interface `submitRsvp(data)` (voir décision D4) | Changer de service = changer un seul module |
 | Publication | GitHub Actions → GitHub Pages, publiant **uniquement le dossier `site/`** | `docs/` et `tools/` ne sont pas exposés en ligne |
@@ -49,8 +49,9 @@ IA-wedding-invitation/
 │   │   ├── motion.js          révélations au défilement, apparitions séquentielles, parallaxe légère
 │   │   └── rsvp.js            validation, anti-spam, états, envoi
 │   ├── content/
-│   │   ├── config.json
-│   │   └── i18n/en.json
+│   │   ├── config.js          date, endpoint RSVP, contact, langues
+│   │   ├── en.js              textes anglais (le français est dans le HTML)
+│   │   └── fr.js              textes français utilisés par le JS (messages du formulaire)
 │   ├── assets/
 │   │   ├── img/               aquarelles optimisées (AVIF + JPEG), blason.svg, sceau.svg, ruban.svg
 │   │   ├── fonts/             woff2 + licences OFL
@@ -60,9 +61,11 @@ IA-wedding-invitation/
 ├── assets-src/                images sources haute définition (non publiées ; ou hors dépôt si lourdes)
 ├── tools/
 │   ├── grade-watercolor.swift harmonisation colorimétrique des aquarelles (Core Image)
-│   └── optimize-images.sh     versions web AVIF + JPEG avec sips
+│   ├── optimize-images.sh     versions web AVIF + JPEG avec sips
+│   └── rsvp-apps-script.gs    script Google à coller dans le tableur des réponses
 ├── docs/
 │   ├── ANALYSE_REFERENCE.md
+│   ├── RSVP_GOOGLE_SHEETS.md  brancher le formulaire sur le tableur (pas à pas)
 │   ├── CADRAGE.md             ce document, une fois validé
 │   ├── CONTENU.md             guide « comment modifier un texte / une date / une photo »
 │   └── RECETTE.md             checklist de tests avant publication
@@ -134,8 +137,8 @@ Chaque lot se termine par une **démo sur l'URL GitHub Pages** et une validation
 | **1 — Identité visuelle** | Planche d'ambiance (palette, 2–3 polices, ornements, style d'illustration) validée **avant** l'intégration ; jetons CSS | Page de « style guide » en ligne validée par le PO |
 | **2 — Maquette statique** | Toutes les sections M/S en HTML/CSS, langue principale, contenu réel ou provisoire, mobile d'abord (360 / 768 / 1280 px) | Site complet lisible sans JS |
 | **3 — Mouvement** | Apparition séquentielle du hero et des prénoms, révélations au défilement, transitions entre sections, parallaxe légère, mouvement réduit (voir « Principes de mouvement ») | Animations lentes et fluides sur mobile, aucun mouvement permanent |
-| **4 — Décompte & agenda** | Décompte (avant / jour J / après), `.ics` + Google Agenda | Testé en changeant la date dans `config.json` |
-| **5 — Anglais** | `i18n.js` + `en.json`, sélecteur FR/EN discret en haut à droite, `?lang=en` partageable | Bascule sans rechargement, relecture de la traduction |
+| **4 — Décompte & agenda** | Décompte (avant / jour J / après), `.ics` + Google Agenda | Testé en changeant la date dans `config.js` |
+| **5 — Anglais** | `i18n.js` + `en.js`, sélecteur FR/EN discret en haut à droite, `?lang=en` partageable | Bascule sans rechargement, relecture de la traduction |
 | **6 — RSVP** | Service choisi (D4), formulaire, validation, anti-spam, RGPD, test de bout en bout | Réponse de test reçue dans le tableur/la boîte |
 | **7 — Médias, partage, perf** | Visuels définitifs optimisés, image OG, favicon, Lighthouse | Lighthouse mobile ≥ 90 / 95 / 95 / 90, ≤ 1,5 Mo |
 | **8 — Recette & lancement** | Checklist `docs/RECETTE.md` (navigateurs, clavier, contrastes, aucune donnée perso dans le code), relecture des textes, envoi d'un lien test à 2–3 proches | Feu vert pour l'envoi des invitations |
@@ -167,13 +170,13 @@ Ma recommandation est indiquée pour chaque point ; il suffit de confirmer ou co
 
 | Date | # | Décision | Conséquences |
 |---|---|---|---|
-| 2026-12-04 | D1 | **Français (principal) + anglais** | Pas de RTL : F14 abandonnée, polices arabes inutiles ; `content/i18n/en.json` seul |
+| 2026-12-04 | D1 | **Français (principal) + anglais** | Pas de RTL : F14 abandonnée, polices arabes inutiles ; `content/en.js` seul |
 | 2026-12-04 | D3 | **Un seul thème clair**, pas de mode sombre | `theme-boot.js`, `theme.js`, `decor.js` (canvas) retirés ; F15 et F17 abandonnées ; `reveal.js` devient `motion.js` |
 | 2026-12-04 | D4 | **Google Apps Script → Google Sheets** | Lot 6 : script Google à déployer, envoi en POST `text/plain` (contourne CORS) |
 | 2026-12-04 | D7 | **Lien privé, non indexé** | `<meta name="robots" content="noindex, nofollow">` (pas de `robots.txt` bloquant : il empêcherait les moteurs de lire la consigne noindex) ; dépôt public sans donnée sensible |
 | 2026-12-04 | — | **Monogramme : initiales I & A** (I à gauche) | Blason et sceau dessinés en SVG, initiales posées en HTML (Pinyon Script) |
 | 2026-12-04 | — | **Lot 1 validé** : polices, palette, blason I & A, sceau, ruban, aquarelles harmonisées | Page de référence `site/styleguide.html` ; passage au lot 2 |
-| 2026-12-04 | D1 bis | ~~Bilingue sur la même page~~ → **annulé** : retour au **sélecteur de langue FR/EN en haut à droite** | `i18n.js` et `en.json` rétablis |
+| 2026-12-04 | D1 bis | ~~Bilingue sur la même page~~ → **annulé** : retour au **sélecteur de langue FR/EN en haut à droite** | `i18n.js` et `en.js` rétablis |
 | 2026-12-04 | D8 | **Sections V1** : ouverture, hero, décompte + agenda, programme (mairie 11 h, arrivée 10 h 30 ; cocktail 13 h), lieu + accès (métro 8 Charenton – Écoles, parking Place de Valois), RSVP, pied de page | Pas d'histoire, dress code, hébergement, liste de mariage, FAQ |
 | 2026-12-04 | D5 | **RSVP par foyer** : nom (obligatoire), présence (obligatoire), adultes, enfants, régime/allergies, message ; remerciement à l'écran ; date limite 20 déc. 2026 (à confirmer) | Pas de plafond d'invités, pas d'e-mail de confirmation |
 | 2026-12-04 | D6 | **Pas de liens personnalisés** | Tout le monde est invité à tout |
@@ -185,7 +188,7 @@ Ma recommandation est indiquée pour chaque point ; il suffit de confirmer ou co
 
 ### Faits de l'événement
 
-- Mariage civil : **samedi 23 janvier 2027 à 11 h**, mairie de Charenton-le-Pont (Val-de-Marne). Dans `config.json` : `"2027-01-23T11:00:00+01:00"` (heure d'hiver de Paris).
+- Mariage civil : **samedi 23 janvier 2027 à 11 h**, mairie de Charenton-le-Pont (Val-de-Marne). Dans `config.js` : `"2027-01-23T11:00:00+01:00"` (heure d'hiver de Paris).
 
 ### Direction artistique (D2)
 

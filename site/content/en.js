@@ -1,0 +1,58 @@
+// Textes anglais. Chaque clé correspond à un attribut data-i18n de index.html.
+// Une clé absente garde simplement le texte français.
+
+export const en = {
+  "page.title": "Inès & Amine — 23 January 2027",
+  "nav.skip": "Skip to the reply form",
+
+  "hero.imageAlt": "Watercolour of Charenton-le-Pont town hall in the snow",
+  "hero.invite": "request the pleasure of your company at their wedding",
+  "hero.date": "Saturday 23 January 2027",
+  "hero.cta": "Reply to the invitation",
+
+  "program.eyebrow": "The day",
+  "program.title": "Saturday 23 January",
+  "program.t1.time": "10:30 am",
+  "program.t1.title": "Arrival of guests",
+  "program.t1.place": "Charenton-le-Pont Town Hall",
+  "program.t2.time": "11:00 am",
+  "program.t2.title": "Civil ceremony",
+  "program.t2.place": "Exchange of vows",
+  "program.t3.time": "1:00 pm",
+  "program.t3.title": "Cocktail reception",
+  "program.t3.place": "Venue to be announced",
+
+  "place.eyebrow": "The venue",
+  "place.imageAlt": "Watercolour of Charenton-le-Pont town hall and its garden in the snow",
+  "place.metroLabel": "Metro",
+  "place.metro": "Line 8, Charenton – Écoles station",
+  "place.parkingLabel": "Parking",
+  "place.parking": "Place de Valois, 12 rue de la Mairie",
+  "place.directions": "Get directions",
+
+  "rsvp.eyebrow": "Your reply",
+  "rsvp.title": "Will you join us?",
+  "rsvp.deadline": "Kindly reply by 20 December 2026.",
+  "rsvp.nameLabel": "Full name",
+  "rsvp.errorName": "Please enter your name.",
+  "rsvp.attendLabel": "Will you attend?",
+  "rsvp.attendYes": "Joyfully accepts",
+  "rsvp.attendNo": "Regretfully declines",
+  "rsvp.errorAttending": "Please let us know whether you will attend.",
+  "rsvp.adultsLabel": "Adults",
+  "rsvp.childrenLabel": "Children",
+  "rsvp.errorCount": "Please check the number of guests.",
+  "rsvp.dietLabel": "Dietary requirements or allergies",
+  "rsvp.dietPlaceholder": "Vegetarian, gluten-free…",
+  "rsvp.messageLabel": "A note for the couple",
+  "rsvp.submit": "Send my reply",
+  "rsvp.privacy": "Your answers are used only to organise the wedding and will be deleted afterwards.",
+  "rsvp.thanksTitle": "Thank you",
+  "rsvp.thanksYes": "Your reply has been received. We look forward to seeing you on 23 January.",
+  "rsvp.thanksNo": "Your reply has been received. You will be missed — thank you for letting us know.",
+  "rsvp.sending": "Sending…",
+  "rsvp.errorSend": "Your reply could not be sent. Please check your connection and try again, or write to us.",
+  "rsvp.errorClosed": "The reply form opens very soon. In the meantime, please write to us.",
+
+  "footer.contact": "A question? Write to us:",
+};

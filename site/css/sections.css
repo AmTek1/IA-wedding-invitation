@@ -1,0 +1,466 @@
+/* Sections de l'invitation : hero, programme, lieu, réponse, pied de page. */
+
+/* ---------- Accessibilité ---------- */
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: -3rem;
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  background: var(--ivory);
+  color: var(--olive);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------- Sélecteur de langue ---------- */
+.lang-switch {
+  position: absolute;
+  top: clamp(0.75rem, 2vw, 1.5rem);
+  inset-inline-end: clamp(0.75rem, 3vw, 2rem);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--taupe-dark);
+}
+
+.lang-switch button {
+  padding: 0.5rem 0.4rem; /* zone de toucher suffisante */
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: color 400ms var(--ease-out), border-color 400ms var(--ease-out);
+}
+
+.lang-switch button[aria-pressed="true"] {
+  color: var(--anthracite);
+  border-bottom-color: var(--olive);
+}
+
+.lang-switch button:hover {
+  color: var(--olive);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  justify-items: center;
+  padding: clamp(3rem, 8vw, 4.5rem) var(--gutter) clamp(4rem, 10vw, 6rem);
+  text-align: center;
+}
+
+.hero__art {
+  display: block;
+  /* Plus large que la colonne de texte : déborde dans les marges sur mobile */
+  width: min(calc(100% + 2 * var(--gutter)), 46rem);
+  /* Bords irréguliers et diffus, comme une aquarelle peinte à même le papier */
+  -webkit-mask: url("../assets/img/masque-aquarelle.svg") center / 100% 100% no-repeat;
+  mask: url("../assets/img/masque-aquarelle.svg") center / 100% 100% no-repeat;
+}
+
+.hero__art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero__text {
+  display: grid;
+  justify-items: center;
+  margin-top: clamp(-2.5rem, -4vw, -1rem);
+}
+
+.hero__monogram {
+  --monogram-size: clamp(6rem, 20vw, 8rem);
+  z-index: 2;
+  /* Le blason empiète sur le haut de l'aquarelle */
+  margin-bottom: calc(var(--monogram-size) * -0.42);
+}
+
+/* Halo de papier derrière le blason, pour qu'il se lise sur le ciel */
+.hero__monogram::before {
+  content: "";
+  position: absolute;
+  inset: -22%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--ivory) 55%, rgb(247 244 237 / 0.7) 72%, transparent);
+}
+
+.hero__names {
+  margin-top: 0;
+  transform: rotate(-3deg);
+}
+
+.hero__invite {
+  margin: 1.25rem 0 0;
+  max-width: 22rem;
+  font-style: italic;
+  font-size: clamp(1.15rem, 3.5vw, 1.35rem);
+  color: var(--taupe-dark);
+  text-wrap: balance;
+}
+
+.hero__sep {
+  margin-block: 1.75rem 1.5rem;
+}
+
+.hero__date {
+  font-size: clamp(0.875rem, 2.8vw, 1rem);
+}
+
+.hero__place {
+  margin: 0.4rem 0 0;
+  font-style: italic;
+  font-size: 1.125rem;
+}
+
+.hero__cta {
+  margin-top: 2.5rem;
+}
+
+/* Apparition progressive : l'aquarelle, puis le texte ligne à ligne */
+.hero__monogram,
+.hero__art,
+.hero__text > * {
+  opacity: 0;
+  animation: rise-in 1400ms var(--ease-out) forwards;
+}
+
+.hero__art {
+  animation-name: wash-in;
+  animation-duration: 2200ms;
+  animation-delay: 400ms;
+}
+
+.hero__monogram { animation-delay: 100ms; }
+.hero__names    { animation-delay: 1000ms; animation-name: rise-in-tilted; }
+.hero__invite   { animation-delay: 1400ms; }
+.hero__sep      { animation-delay: 1650ms; }
+.hero__date     { animation-delay: 1850ms; }
+.hero__place    { animation-delay: 2000ms; }
+.hero__cta      { animation-delay: 2300ms; }
+
+@keyframes wash-in {
+  from { opacity: 0; filter: blur(6px); transform: scale(1.015); }
+  to   { opacity: 1; filter: none; transform: none; }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes rise-in-tilted {
+  from { opacity: 0; transform: translateY(14px) rotate(-3deg); }
+  to   { opacity: 1; transform: rotate(-3deg); }
+}
+
+/* ---------- Sections ---------- */
+.section {
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: clamp(4rem, 10vw, 6.5rem) var(--gutter);
+  text-align: center;
+  border-top: 1px solid color-mix(in srgb, var(--champagne) 70%, transparent);
+}
+
+.section__title {
+  margin: 0.75rem 0 2.5rem;
+  font-weight: 400;
+  font-style: italic;
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  line-height: 1.15;
+}
+
+/* ---------- Programme ---------- */
+.timeline {
+  display: grid;
+  gap: 2.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline__item {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+}
+
+.timeline__time {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.8125rem;
+  letter-spacing: 0.3em;
+  color: var(--olive);
+}
+
+.timeline__title {
+  margin: 0;
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.timeline__place {
+  margin: 0.2rem 0 0;
+  font-style: italic;
+  color: var(--taupe-dark);
+}
+
+.timeline__item + .timeline__item::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 1.75rem;
+  margin: -1.25rem auto 0.75rem;
+  background: var(--taupe);
+}
+
+/* ---------- Lieu ---------- */
+.place__art {
+  display: block;
+  width: min(100%, 28rem);
+  margin: 0 auto 2.5rem;
+}
+
+.place__art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.place__address {
+  font-style: normal;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.place__access {
+  display: grid;
+  gap: 1rem;
+  margin: 2rem 0 2.25rem;
+}
+
+.place__access dt {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--taupe-dark);
+}
+
+.place__access dd {
+  margin: 0.2rem 0 0;
+}
+
+/* ---------- Réponse (RSVP) ---------- */
+.rsvp__deadline {
+  margin: -1.5rem 0 2.5rem;
+  font-style: italic;
+  color: var(--taupe-dark);
+}
+
+.rsvp {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 28rem;
+  margin-inline: auto;
+  text-align: start;
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.field > label,
+.field > legend {
+  padding: 0;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--taupe-dark);
+}
+
+.field > legend {
+  margin-bottom: 0.4rem;
+}
+
+.field input[type="text"],
+.field input[type="number"],
+.field textarea {
+  width: 100%;
+  padding: 0.6rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--taupe);
+  border-radius: 0;
+  background: transparent;
+  color: var(--anthracite);
+  font: inherit;
+  font-size: 1.125rem; /* ≥ 16 px : évite le zoom automatique sur iPhone */
+  transition: border-color 400ms var(--ease-out);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-bottom-color: var(--olive);
+  box-shadow: 0 1px 0 0 var(--olive);
+}
+
+.field [aria-invalid="true"] {
+  border-bottom-color: #8A3B2E;
+}
+
+.field__error {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: #8A3B2E; /* brique sourde, 7,0:1 sur l'ivoire */
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+}
+
+.choices label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+
+.choices input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--olive);
+}
+
+.rsvp__when-yes {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.rsvp__when-yes[hidden] {
+  display: none;
+}
+
+.rsvp__submit {
+  justify-self: center;
+  margin-top: 0.75rem;
+}
+
+.rsvp__submit[aria-busy="true"] {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.rsvp__privacy {
+  margin: -0.5rem 0 0;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.8125rem;
+  text-align: center;
+  color: var(--taupe-dark);
+}
+
+.rsvp__status {
+  margin: 0;
+  min-height: 1.5em;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: #8A3B2E;
+}
+
+.rsvp__thanks {
+  max-width: 28rem;
+  margin-inline: auto;
+  animation: rise-in 1200ms var(--ease-out);
+}
+
+.rsvp__thanks:focus {
+  outline: none;
+}
+
+.rsvp__thanks-title {
+  margin-bottom: 1rem;
+}
+
+/* Champ piège invisible pour les humains */
+.hp {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Pied de page ---------- */
+.footer {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 4rem var(--gutter) 5rem;
+  text-align: center;
+  border-top: 1px solid color-mix(in srgb, var(--champagne) 70%, transparent);
+}
+
+.footer__monogram {
+  --monogram-size: 6.5rem;
+}
+
+.footer__date {
+  font-size: 0.875rem;
+}
+
+.footer__contact {
+  margin: 0.5rem 0 0;
+  font-size: 1rem;
+  color: var(--taupe-dark);
+}
+
+.noscript {
+  max-width: 28rem;
+  margin: 0 auto 3rem;
+  padding-inline: var(--gutter);
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+}
