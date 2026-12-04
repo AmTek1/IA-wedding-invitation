@@ -34,6 +34,7 @@ export const en = {
   "place.parkingAlt": "Monoprix car park, 75 rue de Paris, 94220 Charenton-le-Pont",
   "place.receptionLabel": "Cocktail",
   "place.reception": "Address to be announced",
+  "place.salonAlt": "Watercolour of the drawing room where the cocktail will be held",
   "place.directions": "Get directions",
   "place.route": "Directions",
   "place.routeParking": "Directions to the Town Hall car park",

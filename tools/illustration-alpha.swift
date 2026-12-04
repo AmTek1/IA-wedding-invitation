@@ -8,9 +8,13 @@
 // Accepte aussi une image déjà détourée : elle est d'abord reposée sur papier blanc.
 // L'image est ensuite recadrée au plus près du dessin, avec une petite marge.
 //
+// Option --plein (scènes peintes en entier, comme le salon) : le cœur de l'illustration
+// reste opaque, pour que ses blancs et ses tons clairs (moulures, reflets, plafond) ne
+// deviennent pas transparents ; seuls les bords gardent leur transparence progressive.
+//
 // Utilisation :
 //   swiftc -O tools/illustration-alpha.swift -o /tmp/illu-alpha
-//   /tmp/illu-alpha <entrée> <sortie.png>
+//   /tmp/illu-alpha <entrée> <sortie.png> [--plein]
 
 import CoreGraphics
 import Foundation
@@ -22,7 +26,8 @@ let kneeSoft: Float = 0.02
 let margin = 12            // marge gardée autour du dessin après recadrage (px)
 
 let args = CommandLine.arguments
-guard args.count == 3 else { print("Usage : illu-alpha <entrée> <sortie.png>"); exit(1) }
+guard args.count >= 3 else { print("Usage : illu-alpha <entrée> <sortie.png> [--plein]"); exit(1) }
+let keepInterior = args.dropFirst(3).contains("--plein")
 let img = CGImageSourceCreateImageAtIndex(
   CGImageSourceCreateWithURL(URL(fileURLWithPath: args[1]) as CFURL, nil)!, 0, nil)!
 let w = img.width, h = img.height
@@ -54,21 +59,107 @@ func smoothstep(_ a: Float, _ b: Float, _ x: Float) -> Float {
   let t = min(max((x - a) / (b - a), 0), 1); return t * t * (3 - 2 * t)
 }
 
-// 2. Pigment sur papier.
+// 2. Opacité du pigment : ce qu'il faut de couleur sur le papier pour obtenir le pixel.
+var alphas = [Float](repeating: 0, count: w * h)
+var rawAlphas = alphas // avant le seuil doux : sert à retrouver la couleur du pigment
+for j in 0..<(w * h) {
+  let i = j * 4
+  var alpha: Float = 0
+  for k in 0..<3 {
+    let c = Float(px[i + k]) / 255
+    if c < paper[k] { alpha = max(alpha, (paper[k] - c) / paper[k]) }
+  }
+  rawAlphas[j] = alpha
+  alphas[j] = alpha * smoothstep(knee - kneeSoft, knee + kneeSoft, alpha)
+}
+
+// 3. Option --plein : le cœur de la scène reste opaque, quelle que soit sa clarté.
+//    a) Silhouette de la scène : opacité très floutée, au-dessus d'un seuil bas ;
+//       les zones claires enclavées (fenêtre, cheminée) ne touchent pas le bord : comblées.
+//    b) Distance de chaque pixel au dehors de cette silhouette : au-delà d'une bande de
+//       bord, opacité pleine ; dans la bande, la transparence progressive d'origine.
+if keepInterior {
+  let r = max(w, h) / 45
+  var blur = alphas
+  var tmp = blur
+  for _ in 0..<3 { // trois flous en boîte ≈ flou gaussien
+    for y in 0..<h { // horizontal
+      var acc: Float = 0
+      for x in -r...r { acc += blur[y * w + min(max(x, 0), w - 1)] }
+      for x in 0..<w {
+        tmp[y * w + x] = acc / Float(2 * r + 1)
+        acc += blur[y * w + min(x + r + 1, w - 1)] - blur[y * w + max(x - r, 0)]
+      }
+    }
+    for x in 0..<w { // vertical
+      var acc: Float = 0
+      for y in -r...r { acc += tmp[min(max(y, 0), h - 1) * w + x] }
+      for y in 0..<h {
+        blur[y * w + x] = acc / Float(2 * r + 1)
+        acc += tmp[min(y + r + 1, h - 1) * w + x] - tmp[max(y - r, 0) * w + x]
+      }
+    }
+  }
+  // Dehors : pixels sous le seuil reliés au pourtour de l'image.
+  var outside = [Bool](repeating: false, count: w * h)
+  var stack = [Int]()
+  for x in 0..<w { stack.append(x); stack.append((h - 1) * w + x) }
+  for y in 0..<h { stack.append(y * w); stack.append(y * w + w - 1) }
+  while let j = stack.popLast() {
+    if outside[j] || blur[j] >= 0.16 { continue }
+    outside[j] = true
+    let x = j % w, y = j / w
+    if x > 0 { stack.append(j - 1) }
+    if x < w - 1 { stack.append(j + 1) }
+    if y > 0 { stack.append(j - w) }
+    if y < h - 1 { stack.append(j + w) }
+  }
+  // Distance au dehors (chanfrein 1 / √2).
+  var dist = [Float](repeating: 1e9, count: w * h)
+  for j in 0..<(w * h) where outside[j] { dist[j] = 0 }
+  for y in 0..<h { for x in 0..<w {
+    let j = y * w + x; var d = dist[j]
+    if x > 0 { d = min(d, dist[j - 1] + 1) }
+    if y > 0 {
+      d = min(d, dist[j - w] + 1)
+      if x > 0 { d = min(d, dist[j - w - 1] + 1.4142) }
+      if x < w - 1 { d = min(d, dist[j - w + 1] + 1.4142) }
+    }
+    dist[j] = d
+  } }
+  for y in stride(from: h - 1, through: 0, by: -1) { for x in stride(from: w - 1, through: 0, by: -1) {
+    let j = y * w + x; var d = dist[j]
+    if x < w - 1 { d = min(d, dist[j + 1] + 1) }
+    if y < h - 1 {
+      d = min(d, dist[j + w] + 1)
+      if x < w - 1 { d = min(d, dist[j + w + 1] + 1.4142) }
+      if x > 0 { d = min(d, dist[j + w - 1] + 1.4142) }
+    }
+    dist[j] = d
+  } }
+  let band0 = Float(r), band1 = Float(r) * 3.5 // bande de bord laissée à l'aquarelle
+  for j in 0..<(w * h) {
+    let inner = smoothstep(band0, band1, dist[j])
+    if inner > alphas[j] { alphas[j] = inner; rawAlphas[j] = inner }
+  }
+}
+
+// 4. Couleur du pigment, telle que posée sur le papier elle redonne le pixel d'origine.
 var minX = w, minY = h, maxX = 0, maxY = 0
 for y in 0..<h { for x in 0..<w {
-  let i = (y * w + x) * 4
-  var c = (0..<3).map { Float(px[i + $0]) / 255 }
-  var alpha: Float = 0
-  for k in 0..<3 where c[k] < paper[k] { alpha = max(alpha, (paper[k] - c[k]) / paper[k]) }
-  if alpha > 1e-4 { for k in 0..<3 { c[k] = min(max((c[k] - paper[k]) / alpha + paper[k], 0), 1) } }
-  alpha *= smoothstep(knee - kneeSoft, knee + kneeSoft, alpha)
-  for k in 0..<3 { px[i + k] = UInt8(min(c[k] * alpha * 255 + 0.5, 255)) }
+  let j = y * w + x, i = j * 4
+  let alpha = alphas[j]
+  for k in 0..<3 {
+    let c = Float(px[i + k]) / 255
+    let ra = rawAlphas[j]
+    let col = ra > 1e-4 ? min(max((c - paper[k]) / ra + paper[k], 0), 1) : 0
+    px[i + k] = UInt8(min(col * alpha * 255 + 0.5, 255))
+  }
   px[i + 3] = UInt8(min(alpha * 255 + 0.5, 255))
   if alpha > 0.06 { minX = min(minX, x); maxX = max(maxX, x); minY = min(minY, y); maxY = max(maxY, y) }
 } }
 
-// 3. Recadrage au plus près du dessin.
+// 5. Recadrage au plus près du dessin.
 let x0 = max(minX - margin, 0), y0 = max(minY - margin, 0)
 let x1 = min(maxX + margin, w - 1), y1 = min(maxY + margin, h - 1)
 let full = CGContext(data: &px, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,

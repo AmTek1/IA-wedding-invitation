@@ -165,8 +165,18 @@
               aria-label="Itinéraire vers le parking Monoprix">Itinéraire</a>
           </dd>
         </div>
-        <div>
+        <div class="place__reception">
           <dt data-i18n="place.receptionLabel">Réception cocktail</dt>
+          <dd class="place__salon">
+            <picture class="place__art place__art--salon" data-reveal>
+              <source type="image/avif"
+                srcset="assets/img/salon-cocktail-480.avif 480w, assets/img/salon-cocktail-640.avif 640w, assets/img/salon-cocktail-1000.avif 1000w"
+                sizes="(min-width: 36rem) 32rem, 100vw">
+              <img src="assets/img/salon-cocktail-1000.jpg" width="1000" height="1015" loading="lazy"
+                alt="Aquarelle du salon où aura lieu le cocktail"
+                data-i18n-attr="alt:place.salonAlt">
+            </picture>
+          </dd>
           <dd class="place__pending" data-i18n="place.reception">Adresse communiquée prochainement</dd>
         </div>
       </dl>

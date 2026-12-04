@@ -94,6 +94,7 @@
 
 .hero__art  { --paint: url("../assets/img/mairie-facade-lavis-640.avif"); }
 .place__art { --paint: url("../assets/img/mairie-jardin-lavis-640.avif"); }
+.place__art--salon { --paint: url("../assets/img/salon-cocktail-640.avif"); }
 
 .hero__text {
   display: grid;
@@ -457,6 +458,39 @@
 
 .place__route:hover {
   color: var(--anthracite);
+}
+
+/* Mini séparateur avant le cocktail : le motif du site (filets et losange), en réduit */
+.place__reception::before {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 8px;
+  margin: 0.75rem auto 1.5rem;
+  background: var(--taupe);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 8'%3E%3Cpath d='M0 4h28M44 4h28' stroke='%23000'/%3E%3Cpath d='M36 1l3 3-3 3-3-3z' fill='none' stroke='%23000'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 8'%3E%3Cpath d='M0 4h28M44 4h28' stroke='%23000'/%3E%3Cpath d='M36 1l3 3-3 3-3-3z' fill='none' stroke='%23000'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+
+/* Aquarelle du salon : entre l'intitulé « Cocktail » et son adresse */
+.place__access .place__salon {
+  margin: 0.75rem 0 1rem;
+}
+
+.place__salon .place__art {
+  margin: 0 auto;
+}
+
+/* Apparition au défilement, dans l'esprit de la frise du programme */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(0.9rem) scale(0.97);
+  transition: opacity 1400ms var(--ease-out) 150ms, transform 1800ms var(--ease-out) 150ms;
+}
+
+.reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 /* Solution de repli (parking) : sous l'adresse principale, plus discrète */

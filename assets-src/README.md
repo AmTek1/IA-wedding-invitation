@@ -11,6 +11,7 @@ Les versions optimisées (AVIF/WebP, plusieurs tailles) seront générées à pa
 | `mairie-jardin.png` | Aquarelle de la vue large avec le jardin (section « Lieu », image de partage) |
 | `ecusson.webp` | Écusson peint I & A (hero et pied de page), détouré par `tools/crest-alpha.swift` → `ecusson-*.avif` + repli `ecusson-240.png` |
 | `programme-accueil.webp`, `programme-ceremonie.webp`, `programme-cocktail.webp` | Pictogrammes aquarelle de la frise du programme, détourés par `tools/illustration-alpha.swift` → `programme-*-280/520.avif` + repli `programme-*-280.png` |
+| `salon-cocktail.webp` | Aquarelle du salon du cocktail (section « Lieu »), détourée par `tools/illustration-alpha.swift … --plein` (cœur de la scène gardé opaque) → `salon-cocktail-480/640/1000.avif` + repli `salon-cocktail-1000.jpg` |
 
 ## Consignes
 
