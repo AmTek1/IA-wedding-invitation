@@ -19,8 +19,8 @@ export const en = {
   "program.t2.time": "11:00 am",
   "program.t2.title": "The civil ceremony",
   "program.t2.desc": "Surrounded by those dearest to us, we will exchange our vows and write, together, the opening lines of a new chapter.",
-  "program.t3.time": "1:00 pm",
-  "program.t3.title": "The reception",
+  "program.t3.time": "4:00 pm",
+  "program.t3.title": "Cocktail",
   "program.t3.desc": "Small delights, smiles and moments to treasure, as we celebrate our marriage in a warm and graceful setting.",
   "program.t3.place": "Venue to be announced",
 
@@ -30,7 +30,7 @@ export const en = {
   "place.metro": "Line 8, Charenton – Écoles station",
   "place.parkingLabel": "Parking",
   "place.parking": "Town Hall car park (Parking de la Mairie), 12 rue de la Mairie, 94220 Charenton-le-Pont",
-  "place.receptionLabel": "Reception",
+  "place.receptionLabel": "Cocktail",
   "place.reception": "Address to be announced",
   "place.directions": "Get directions",
 
