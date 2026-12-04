@@ -4,7 +4,7 @@
 
 import { t } from "./i18n.js";
 
-const LIMITS = { adultsMin: 1, childrenMin: 0, max: 20 };
+const LIMITS = { adultsMin: 1, adultsMax: 2, childrenMin: 0, childrenMax: 2 };
 
 export function initRsvp(config) {
   const form = document.getElementById("rsvp-form");
@@ -65,8 +65,8 @@ export function initRsvp(config) {
       const children = form.elements.children;
       const a = Number(adults.value);
       const c = Number(children.value || 0);
-      const okA = Number.isInteger(a) && a >= LIMITS.adultsMin && a <= LIMITS.max;
-      const okC = Number.isInteger(c) && c >= LIMITS.childrenMin && c <= LIMITS.max;
+      const okA = Number.isInteger(a) && a >= LIMITS.adultsMin && a <= LIMITS.adultsMax;
+      const okC = Number.isInteger(c) && c >= LIMITS.childrenMin && c <= LIMITS.childrenMax;
       if (!okA || !okC) {
         const bad = [!okA && adults, !okC && children].filter(Boolean);
         firstInvalid.push(showError("rsvp-count-error", bad));
