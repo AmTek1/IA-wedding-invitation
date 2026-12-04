@@ -50,6 +50,7 @@ export const en = {
   "rsvp.dietLabel": "Dietary requirements or allergies",
   "rsvp.dietPlaceholder": "Vegetarian, gluten-free…",
   "rsvp.messageLabel": "A note for the couple",
+  "rsvp.messagePlaceholder": "Optional, but we would love to hear from you…",
   "rsvp.submit": "Send my reply",
   "rsvp.privacy": "Your answers are used only to organise the wedding and will be deleted afterwards.",
   "rsvp.thanksTitle": "Thank you",
