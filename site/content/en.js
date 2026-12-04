@@ -2,7 +2,7 @@
 // Une clé absente garde simplement le texte français.
 
 export const en = {
-  "page.title": "Inès & Amine — 23 January 2027",
+  "page.title": "Inès & Amine - 23 January 2027",
   "nav.skip": "Skip to the reply form",
 
   "hero.imageAlt": "Watercolour of Charenton-le-Pont town hall in the snow",
