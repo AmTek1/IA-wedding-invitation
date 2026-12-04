@@ -138,6 +138,9 @@
         48 rue de Paris<br>
         94220 Charenton-le-Pont
       </address>
+      <a class="button button--plain place__route-main" target="_blank" rel="noopener"
+        href="https://www.google.com/maps/dir/?api=1&amp;destination=Mairie+de+Charenton-le-Pont%2C+48+rue+de+Paris%2C+94220+Charenton-le-Pont"
+        data-i18n="place.directions">Voir l'itinéraire</a>
 
       <dl class="place__access">
         <div>
@@ -146,7 +149,21 @@
         </div>
         <div>
           <dt data-i18n="place.parkingLabel">Parking</dt>
-          <dd data-i18n="place.parking">Parking de la Mairie, 12 rue de la Mairie, 94220 Charenton-le-Pont</dd>
+          <dd>
+            <span data-i18n="place.parking">Parking de la Mairie, 12 rue de la Mairie, 94220 Charenton-le-Pont</span>
+            <a class="place__route" target="_blank" rel="noopener"
+              href="https://www.google.com/maps/dir/?api=1&amp;destination=Parking+de+la+Mairie%2C+12+rue+de+la+Mairie%2C+94220+Charenton-le-Pont"
+              data-i18n="place.route" data-i18n-attr="aria-label:place.routeParking"
+              aria-label="Itinéraire vers le parking de la Mairie">Itinéraire</a>
+          </dd>
+          <dd class="place__alt">
+            <span class="place__alt-lead" data-i18n="place.parkingAltLead">Si complet :</span>
+            <span data-i18n="place.parkingAlt">Parking Monoprix, 75 rue de Paris, 94220 Charenton-le-Pont</span>
+            <a class="place__route" target="_blank" rel="noopener"
+              href="https://www.google.com/maps/dir/?api=1&amp;destination=Parking+Monoprix%2C+75+rue+de+Paris%2C+94220+Charenton-le-Pont"
+              data-i18n="place.route" data-i18n-attr="aria-label:place.routeMonoprix"
+              aria-label="Itinéraire vers le parking Monoprix">Itinéraire</a>
+          </dd>
         </div>
         <div>
           <dt data-i18n="place.receptionLabel">Réception cocktail</dt>
@@ -154,9 +171,6 @@
         </div>
       </dl>
 
-      <a class="button button--plain" target="_blank" rel="noopener"
-        href="https://www.google.com/maps/search/?api=1&amp;query=Mairie+de+Charenton-le-Pont%2C+48+rue+de+Paris%2C+94220+Charenton-le-Pont"
-        data-i18n="place.directions">Voir l'itinéraire</a>
     </section>
 
     <!-- ============ RSVP ============ -->

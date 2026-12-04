@@ -432,6 +432,44 @@
   text-wrap: balance;
 }
 
+/* Itinéraire de la mairie : juste sous son adresse */
+.place__route-main {
+  margin-top: 1.25rem;
+}
+
+/* Petit lien d'itinéraire sous chaque adresse de parking */
+.place__route {
+  display: block;
+  width: fit-content;
+  margin: 0.3rem auto 0;
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--olive);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  transition: color 400ms var(--ease-out);
+}
+
+.place__route:hover {
+  color: var(--anthracite);
+}
+
+/* Solution de repli (parking) : sous l'adresse principale, plus discrète */
+.place__access .place__alt {
+  margin-top: 0.75rem;
+}
+
+.place__alt-lead {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--taupe-dark);
+}
+
 /* Information à venir : en italique, plus discrète */
 .place__pending {
   font-style: italic;
