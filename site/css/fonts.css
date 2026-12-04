@@ -21,7 +21,7 @@
   font-family: "Jost";
   src: url("../assets/fonts/jost.woff2") format("woff2");
   font-style: normal;
-  font-weight: 300 400;
+  font-weight: 300 700; /* police variable : le même fichier couvre le gras */
   font-display: swap;
 }
 

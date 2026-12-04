@@ -37,7 +37,7 @@ export function initRsvp(config) {
     if (!field) return;
     field.querySelectorAll("[aria-invalid]").forEach((i) => i.removeAttribute("aria-invalid"));
     field.querySelectorAll(":scope > .field__error").forEach((p) => (p.hidden = true));
-    if (e.target.type === "number") document.getElementById("rsvp-count-error").hidden = true;
+    if (e.target.closest(".field-row")) document.getElementById("rsvp-count-error").hidden = true;
   });
 
   function showError(errorId, inputs) {
@@ -56,9 +56,8 @@ export function initRsvp(config) {
       firstInvalid.push(showError("rsvp-name-error", [name]));
     }
 
-    const radios = [...form.querySelectorAll('input[name="attending"]')];
     if (!attendingValue()) {
-      firstInvalid.push(showError("rsvp-attending-error", radios));
+      firstInvalid.push(showError("rsvp-attending-error", [form.elements.attending]));
     }
 
     if (attendingValue() === "oui") {

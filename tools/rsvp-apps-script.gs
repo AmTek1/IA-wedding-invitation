@@ -6,6 +6,11 @@
  */
 
 const SHEET_NAME = "Réponses";
+
+// Laisser vide si le script a été ouvert depuis le tableur (Extensions → Apps Script).
+// Si le script a été créé à part, sur script.google.com : coller ici l'identifiant
+// du tableur, c'est-à-dire la partie de son adresse entre « /d/ » et « /edit ».
+const SPREADSHEET_ID = "";
 const HEADERS = [
   "Date", "Nom", "Présence", "Adultes", "Enfants",
   "Régime / allergies", "Message", "Langue",
@@ -49,7 +54,9 @@ function doGet() {
 }
 
 function getSheet() {
-  const book = SpreadsheetApp.getActiveSpreadsheet();
+  const book = SPREADSHEET_ID
+    ? SpreadsheetApp.openById(SPREADSHEET_ID)
+    : SpreadsheetApp.getActiveSpreadsheet();
   let sheet = book.getSheetByName(SHEET_NAME);
   if (!sheet) {
     sheet = book.insertSheet(SHEET_NAME);

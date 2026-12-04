@@ -1,3 +1,8 @@
+/* Grain de papier partagé : fond de page, et par-dessus l'aquarelle pour une seule et même feuille */
+:root {
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .27 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+}
+
 /* Base : remise à zéro légère, typographie, accessibilité. */
 *,
 *::before,
@@ -15,7 +20,7 @@ body {
   min-height: 100svh;
   background-color: var(--ivory);
   /* Grain de papier : bruit SVG généré par le navigateur (quelques centaines d'octets) */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .27 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");
+  background-image: var(--paper-grain);
   color: var(--anthracite);
   font-family: var(--font-serif);
   font-size: 1.125rem;

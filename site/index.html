@@ -6,14 +6,14 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#F7F4ED">
   <title>Inès &amp; Amine — 23 janvier 2027</title>
-  <meta name="description" content="Inès et Amine ont le bonheur de vous convier à leur mariage, le samedi 23 janvier 2027 à Charenton-le-Pont.">
+  <meta name="description" content="Inès et Amine ont la joie de vous inviter à célébrer leur union, le samedi 23 janvier 2027 à Charenton-le-Pont.">
 
   <!-- Aperçu du lien (WhatsApp, SMS, réseaux) : les URL doivent être absolues -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:locale:alternate" content="en_GB">
   <meta property="og:title" content="Inès &amp; Amine — 23 janvier 2027">
-  <meta property="og:description" content="Ont le bonheur de vous convier à leur mariage · Charenton-le-Pont">
+  <meta property="og:description" content="Ont la joie de vous inviter à célébrer leur union · Samedi 23 janvier 2027 · Charenton-le-Pont">
   <meta property="og:url" content="https://amtek1.github.io/IA-wedding-invitation/">
   <meta property="og:image" content="https://amtek1.github.io/IA-wedding-invitation/assets/og/apercu.jpg">
   <meta property="og:image:width" content="1200">
@@ -43,22 +43,24 @@
 
   <!-- ============ HERO ============ -->
   <header class="hero">
-    <div class="monogram hero__monogram">
-      <img src="assets/img/blason.svg" alt="" width="240" height="240">
-      <p class="monogram__initials" aria-hidden="true">I<span>&amp;</span>A</p>
-    </div>
+    <picture class="crest hero__crest">
+      <source type="image/avif"
+        srcset="assets/img/ecusson-240.avif 240w, assets/img/ecusson-360.avif 360w, assets/img/ecusson-480.avif 480w"
+        sizes="(min-width: 40rem) 9rem, 7.5rem">
+      <img src="assets/img/ecusson-240.png" width="240" height="230" alt="" fetchpriority="high">
+    </picture>
     <picture class="hero__art">
       <source type="image/avif"
-        srcset="assets/img/mairie-facade-480.avif 480w, assets/img/mairie-facade-640.avif 640w, assets/img/mairie-facade-819.avif 819w"
+        srcset="assets/img/mairie-facade-lavis-480.avif 480w, assets/img/mairie-facade-lavis-640.avif 640w, assets/img/mairie-facade-lavis-819.avif 818w"
         sizes="(min-width: 46rem) 46rem, 100vw">
-      <img src="assets/img/mairie-facade-819.jpg" width="819" height="1023" fetchpriority="high"
+      <img src="assets/img/mairie-facade-lavis-819.jpg" width="818" height="1023" fetchpriority="high"
         alt="Aquarelle de la façade de la mairie de Charenton-le-Pont sous la neige"
         data-i18n-attr="alt:hero.imageAlt">
     </picture>
 
     <div class="hero__text">
       <h1 class="names hero__names">Inès<span class="names__amp">&amp;</span>Amine</h1>
-      <p class="hero__invite" data-i18n="hero.invite">ont le bonheur de vous convier à leur mariage</p>
+      <p class="hero__invite" data-i18n="hero.invite">ont la joie de vous inviter à célébrer leur union</p>
       <div class="separator hero__sep" aria-hidden="true"><span></span></div>
       <p class="caps hero__date"><time datetime="2027-01-23T11:00:00+01:00" data-i18n="hero.date">Samedi 23 janvier 2027</time></p>
       <p class="hero__place">Charenton-le-Pont</p>
@@ -68,29 +70,50 @@
 
   <main>
     <!-- ============ PROGRAMME ============ -->
-    <section class="section" id="programme" aria-labelledby="programme-title">
+    <section class="section section--programme" id="programme" aria-labelledby="programme-title">
       <p class="eyebrow" data-i18n="program.eyebrow">Le programme</p>
       <h2 class="section__title" id="programme-title" data-i18n="program.title">Samedi 23 janvier</h2>
 
+      <!-- Frise : horaire, repère sur le filet, illustration, intitulé et description -->
       <ol class="timeline">
         <li class="timeline__item">
           <time class="timeline__time" datetime="2027-01-23T10:30:00+01:00" data-i18n="program.t1.time">10 h 30</time>
-          <div>
-            <h3 class="timeline__title" data-i18n="program.t1.title">Accueil des invités</h3>
+          <span class="timeline__mark" aria-hidden="true"></span>
+          <picture class="timeline__art">
+            <source type="image/avif" srcset="assets/img/programme-accueil-280.avif 280w, assets/img/programme-accueil-520.avif 520w"
+              sizes="(min-width: 40rem) 9.5rem, 6rem">
+            <img src="assets/img/programme-accueil-280.png" width="280" height="251" alt="" loading="lazy" decoding="async">
+          </picture>
+          <div class="timeline__text">
+            <h3 class="timeline__title" data-i18n="program.t1.title">L'accueil</h3>
+            <p class="timeline__desc" data-i18n="program.t1.desc">Un accueil chaleureux pour réchauffer les cœurs et savourer la joie de se retrouver.</p>
             <p class="timeline__place" data-i18n="program.t1.place">Mairie de Charenton-le-Pont</p>
           </div>
         </li>
         <li class="timeline__item">
           <time class="timeline__time" datetime="2027-01-23T11:00:00+01:00" data-i18n="program.t2.time">11 h 00</time>
-          <div>
-            <h3 class="timeline__title" data-i18n="program.t2.title">Cérémonie civile</h3>
-            <p class="timeline__place" data-i18n="program.t2.place">Échange des consentements</p>
+          <span class="timeline__mark" aria-hidden="true"></span>
+          <picture class="timeline__art">
+            <source type="image/avif" srcset="assets/img/programme-ceremonie-280.avif 280w, assets/img/programme-ceremonie-520.avif 520w"
+              sizes="(min-width: 40rem) 9.5rem, 6rem">
+            <img src="assets/img/programme-ceremonie-280.png" width="272" height="280" alt="" loading="lazy" decoding="async">
+          </picture>
+          <div class="timeline__text">
+            <h3 class="timeline__title" data-i18n="program.t2.title">La cérémonie civile</h3>
+            <p class="timeline__desc" data-i18n="program.t2.desc">Entourés de ceux qui nous sont chers, nous échangerons nos consentements et écrirons ensemble les premières lignes d'un nouveau chapitre.</p>
           </div>
         </li>
         <li class="timeline__item">
           <time class="timeline__time" datetime="2027-01-23T13:00:00+01:00" data-i18n="program.t3.time">13 h 00</time>
-          <div>
-            <h3 class="timeline__title" data-i18n="program.t3.title">Cocktail</h3>
+          <span class="timeline__mark" aria-hidden="true"></span>
+          <picture class="timeline__art">
+            <source type="image/avif" srcset="assets/img/programme-cocktail-280.avif 280w, assets/img/programme-cocktail-520.avif 520w"
+              sizes="(min-width: 40rem) 9.5rem, 6rem">
+            <img src="assets/img/programme-cocktail-280.png" width="280" height="214" alt="" loading="lazy" decoding="async">
+          </picture>
+          <div class="timeline__text">
+            <h3 class="timeline__title" data-i18n="program.t3.title">Le cocktail</h3>
+            <p class="timeline__desc" data-i18n="program.t3.desc">Quelques douceurs, des sourires et de précieux instants partagés pour célébrer notre union dans une atmosphère conviviale et raffinée.</p>
             <p class="timeline__place" data-i18n="program.t3.place">Lieu communiqué prochainement</p>
           </div>
         </li>
@@ -104,9 +127,9 @@
 
       <picture class="place__art">
         <source type="image/avif"
-          srcset="assets/img/mairie-jardin-480.avif 480w, assets/img/mairie-jardin-640.avif 640w, assets/img/mairie-jardin-819.avif 819w"
-          sizes="(min-width: 32rem) 28rem, 100vw">
-        <img src="assets/img/mairie-jardin-819.jpg" width="819" height="1023" loading="lazy"
+          srcset="assets/img/mairie-jardin-lavis-480.avif 480w, assets/img/mairie-jardin-lavis-640.avif 640w, assets/img/mairie-jardin-lavis-819.avif 818w"
+          sizes="(min-width: 36rem) 32rem, 100vw">
+        <img src="assets/img/mairie-jardin-lavis-819.jpg" width="818" height="1023" loading="lazy"
           alt="Aquarelle de la mairie de Charenton-le-Pont et de son jardin sous la neige"
           data-i18n-attr="alt:place.imageAlt">
       </picture>
@@ -123,7 +146,11 @@
         </div>
         <div>
           <dt data-i18n="place.parkingLabel">Parking</dt>
-          <dd data-i18n="place.parking">Place de Valois, 12 rue de la Mairie</dd>
+          <dd data-i18n="place.parking">Parking de la Mairie, 12 rue de la Mairie, 94220 Charenton-le-Pont</dd>
+        </div>
+        <div>
+          <dt data-i18n="place.receptionLabel">Réception cocktail</dt>
+          <dd class="place__pending" data-i18n="place.reception">Adresse communiquée prochainement</dd>
         </div>
       </dl>
 
@@ -136,7 +163,7 @@
     <section class="section section--rsvp" id="rsvp" aria-labelledby="rsvp-title">
       <p class="eyebrow" data-i18n="rsvp.eyebrow">Votre réponse</p>
       <h2 class="section__title" id="rsvp-title" data-i18n="rsvp.title">Serez-vous des nôtres ?</h2>
-      <p class="rsvp__deadline" data-i18n="rsvp.deadline">Merci de répondre avant le 20 décembre 2026.</p>
+      <p class="rsvp__deadline" data-i18n="rsvp.deadline">Nous serions heureux de recevoir votre réponse avant le 20 décembre 2026.</p>
 
       <form class="rsvp" id="rsvp-form" novalidate>
         <div class="field">
@@ -146,24 +173,68 @@
           <p class="field__error" id="rsvp-name-error" hidden data-i18n="rsvp.errorName">Indiquez votre nom.</p>
         </div>
 
-        <fieldset class="field">
-          <legend data-i18n="rsvp.attendLabel">Serez-vous présent(e) ?</legend>
-          <div class="choices">
-            <label><input type="radio" name="attending" value="oui" required> <span data-i18n="rsvp.attendYes">Avec joie</span></label>
-            <label><input type="radio" name="attending" value="non"> <span data-i18n="rsvp.attendNo">À regret, non</span></label>
-          </div>
+        <div class="field">
+          <label for="rsvp-attending" data-i18n="rsvp.attendLabel">Serez-vous présent(e) ?</label>
+          <select id="rsvp-attending" name="attending" required aria-describedby="rsvp-attending-error">
+            <option value="" disabled selected data-i18n="rsvp.choose">Choisir…</option>
+            <option value="oui" data-i18n="rsvp.attendYes">Avec joie</option>
+            <option value="non" data-i18n="rsvp.attendNo">À regret, non</option>
+          </select>
           <p class="field__error" id="rsvp-attending-error" hidden data-i18n="rsvp.errorAttending">Indiquez si vous serez présent(e).</p>
-        </fieldset>
+        </div>
 
         <div class="rsvp__when-yes" id="rsvp-when-yes">
           <div class="field-row">
             <div class="field">
               <label for="rsvp-adults" data-i18n="rsvp.adultsLabel">Adultes</label>
-              <input id="rsvp-adults" name="adults" type="number" inputmode="numeric" min="1" max="20" value="1">
+              <select id="rsvp-adults" name="adults">
+                <option value="1" selected>1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+                <option value="13">13</option>
+                <option value="14">14</option>
+                <option value="15">15</option>
+                <option value="16">16</option>
+                <option value="17">17</option>
+                <option value="18">18</option>
+                <option value="19">19</option>
+                <option value="20">20</option>
+              </select>
             </div>
             <div class="field">
               <label for="rsvp-children" data-i18n="rsvp.childrenLabel">Enfants</label>
-              <input id="rsvp-children" name="children" type="number" inputmode="numeric" min="0" max="20" value="0">
+              <select id="rsvp-children" name="children">
+                <option value="0" selected>0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                <option value="11">11</option>
+                <option value="12">12</option>
+                <option value="13">13</option>
+                <option value="14">14</option>
+                <option value="15">15</option>
+                <option value="16">16</option>
+                <option value="17">17</option>
+                <option value="18">18</option>
+                <option value="19">19</option>
+                <option value="20">20</option>
+              </select>
             </div>
           </div>
           <p class="field__error" id="rsvp-count-error" hidden data-i18n="rsvp.errorCount">Vérifiez le nombre de personnes.</p>
@@ -193,27 +264,23 @@
 
       <div class="rsvp__thanks" id="rsvp-thanks" hidden tabindex="-1">
         <p class="names rsvp__thanks-title" data-i18n="rsvp.thanksTitle">Merci</p>
-        <p data-i18n="rsvp.thanksYes" id="rsvp-thanks-yes">Votre réponse est bien enregistrée. Nous avons hâte de vous retrouver le 23 janvier.</p>
-        <p data-i18n="rsvp.thanksNo" id="rsvp-thanks-no" hidden>Votre réponse est bien enregistrée. Vous nous manquerez ; merci de nous avoir prévenus.</p>
+        <p data-i18n="rsvp.thanksYes" id="rsvp-thanks-yes">Votre réponse nous est bien parvenue. Nous avons hâte de partager cette journée avec vous, le 23 janvier.</p>
+        <p data-i18n="rsvp.thanksNo" id="rsvp-thanks-no" hidden>Votre réponse nous est bien parvenue. Vous nous manquerez ; merci d'avoir pris le temps de nous répondre.</p>
       </div>
     </section>
   </main>
 
   <!-- ============ PIED DE PAGE ============ -->
   <footer class="footer">
-    <div class="monogram footer__monogram">
-      <img src="assets/img/blason.svg" alt="" width="240" height="240">
-      <p class="monogram__initials" aria-hidden="true">I<span>&amp;</span>A</p>
-    </div>
+    <picture class="crest footer__crest">
+      <source type="image/avif" srcset="assets/img/ecusson-240.avif 240w, assets/img/ecusson-360.avif 360w" sizes="7rem">
+      <img src="assets/img/ecusson-240.png" width="240" height="230" alt="" loading="lazy">
+    </picture>
     <p class="caps footer__date">23 · I · 2027</p>
-    <p class="footer__contact">
-      <span data-i18n="footer.contact">Une question ? Écrivez-nous :</span>
-      <a class="link" id="contact-link" href="#" data-contact>ia.charenton27 [arobase] gmail.com</a>
-    </p>
   </footer>
 
   <noscript>
-    <p class="noscript">Le formulaire de réponse nécessite JavaScript. Vous pouvez aussi nous écrire : ia.charenton27 [arobase] gmail.com</p>
+    <p class="noscript">Le formulaire de réponse nécessite JavaScript : activez-le pour nous répondre.</p>
   </noscript>
 </body>
 </html>

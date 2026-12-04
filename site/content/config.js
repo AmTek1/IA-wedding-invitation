@@ -6,11 +6,8 @@ export const config = {
   eventDate: "2027-01-23T11:00:00+01:00",
 
   // Adresse du script Google qui enregistre les réponses dans le tableur.
-  // À coller ici après l'installation (voir docs/RSVP_GOOGLE_SHEETS.md).
-  rsvpEndpoint: "",
-
-  // Adresse de contact, découpée pour compliquer la collecte par les robots
-  contact: { user: "ia.charenton27", domain: "gmail.com" },
+  // Installation : voir docs/RSVP_GOOGLE_SHEETS.md.
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbxvtiYa6Akf1TxxdykemilqOT3MCKA03MjrOnZ-ei2MLTrBLOU3lI6RGLBHMmyXKxez/exec",
 
   // Langues proposées par le sélecteur ; la première est la langue de la page
   languages: ["fr", "en"],

@@ -65,16 +65,35 @@
   display: block;
   /* Plus large que la colonne de texte : déborde dans les marges sur mobile */
   width: min(calc(100% + 2 * var(--gutter)), 46rem);
-  /* Bords irréguliers et diffus, comme une aquarelle peinte à même le papier */
-  -webkit-mask: url("../assets/img/masque-aquarelle.svg") center / 100% 100% no-repeat;
-  mask: url("../assets/img/masque-aquarelle.svg") center / 100% 100% no-repeat;
 }
 
+/* Les bords sont peints dans l'image elle-même (tools/paint-edges.swift). */
 .hero__art img {
   display: block;
   width: 100%;
   height: auto;
 }
+
+/* Aquarelles peintes : le grain du papier du site passe aussi sur la peinture,
+   limité à la zone peinte (l'image elle-même sert de masque). */
+.hero__art,
+.place__art {
+  position: relative;
+}
+
+.hero__art::after,
+.place__art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--paper-grain);
+  -webkit-mask: var(--paint) center / 100% 100% no-repeat;
+  mask: var(--paint) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+.hero__art  { --paint: url("../assets/img/mairie-facade-lavis-640.avif"); }
+.place__art { --paint: url("../assets/img/mairie-jardin-lavis-640.avif"); }
 
 .hero__text {
   display: grid;
@@ -82,31 +101,32 @@
   margin-top: clamp(-2.5rem, -4vw, -1rem);
 }
 
-.hero__monogram {
-  --monogram-size: clamp(6rem, 20vw, 8rem);
-  z-index: 2;
-  /* Le blason empiète sur le haut de l'aquarelle */
-  margin-bottom: calc(var(--monogram-size) * -0.42);
+/* Écusson : signature discrète au-dessus de l'aquarelle, sans la toucher */
+.crest {
+  display: block;
 }
 
-/* Halo de papier derrière le blason, pour qu'il se lise sur le ciel */
-.hero__monogram::before {
-  content: "";
-  position: absolute;
-  inset: -22%;
-  z-index: -1;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, var(--ivory) 55%, rgb(247 244 237 / 0.7) 72%, transparent);
+.crest img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero__crest {
+  position: relative;
+  z-index: 1; /* reste au-dessus du lavis transparent du haut de l'aquarelle */
+  width: clamp(7.5rem, 30vw, 9rem);
+  /* Le haut de l'aquarelle est un lavis presque transparent : on la remonte sous l'écusson */
+  margin-bottom: clamp(-2.25rem, -5vw, -1rem);
 }
 
 .hero__names {
-  margin-top: 0;
-  transform: rotate(-3deg);
+  margin-top: 0; /* droit, comme le monogramme de l'écusson */
 }
 
 .hero__invite {
   margin: 1.25rem 0 0;
-  max-width: 22rem;
+  max-width: 25rem;
   font-style: italic;
   font-size: clamp(1.15rem, 3.5vw, 1.35rem);
   color: var(--taupe-dark);
@@ -132,7 +152,7 @@
 }
 
 /* Apparition progressive : l'aquarelle, puis le texte ligne à ligne */
-.hero__monogram,
+.hero__crest,
 .hero__art,
 .hero__text > * {
   opacity: 0;
@@ -145,8 +165,8 @@
   animation-delay: 400ms;
 }
 
-.hero__monogram { animation-delay: 100ms; }
-.hero__names    { animation-delay: 1000ms; animation-name: rise-in-tilted; }
+.hero__crest    { animation-delay: 100ms; }
+.hero__names    { animation-delay: 1000ms; }
 .hero__invite   { animation-delay: 1400ms; }
 .hero__sep      { animation-delay: 1650ms; }
 .hero__date     { animation-delay: 1850ms; }
@@ -161,11 +181,6 @@
 @keyframes rise-in {
   from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: none; }
-}
-
-@keyframes rise-in-tilted {
-  from { opacity: 0; transform: translateY(14px) rotate(-3deg); }
-  to   { opacity: 1; transform: rotate(-3deg); }
 }
 
 /* ---------- Sections ---------- */
@@ -186,26 +201,88 @@
 }
 
 /* ---------- Programme ---------- */
+/* Frise illustrée : horaire · repère sur le filet · illustration · intitulé.
+   Le filet est dessiné par .timeline::before, placé et déroulé par js/timeline.js
+   (sans JavaScript, tout est simplement affiché, sans filet). */
+.section--programme {
+  max-width: 46rem;
+}
+
 .timeline {
+  --art: 9.5rem;
+  position: relative;
   display: grid;
-  gap: 2.25rem;
-  margin: 0;
+  gap: clamp(2.25rem, 6vw, 3.25rem);
+  max-width: 42rem;
+  margin: 0 auto;
   padding: 0;
   list-style: none;
+  text-align: start;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: var(--rail-x, 0);
+  top: var(--rail-top, 0);
+  width: 1px;
+  height: var(--rail-h, 0);
+  background: linear-gradient(to bottom, transparent, var(--taupe) 12%, var(--taupe) 88%, transparent);
+  opacity: 0.75;
+  transform: scaleY(var(--rail-progress, 1));
+  transform-origin: top;
+  pointer-events: none;
 }
 
 .timeline__item {
   display: grid;
-  justify-items: center;
-  gap: 0.35rem;
+  grid-template-columns: 4.5rem 1rem var(--art) minmax(0, 19rem);
+  justify-content: center;
+  grid-template-areas: "time mark art text";
+  align-items: center;
+  column-gap: clamp(1rem, 3vw, 1.75rem);
 }
 
 .timeline__time {
+  grid-area: time;
+  justify-self: end;
   font-family: var(--font-sans);
-  font-weight: 300;
+  font-weight: 600;
   font-size: 0.8125rem;
   letter-spacing: 0.3em;
+  white-space: nowrap;
   color: var(--olive);
+}
+
+/* Repère : petit losange, filet olive, cœur ivoire qui se teinte de champagne */
+.timeline__mark {
+  grid-area: mark;
+  justify-self: center;
+  position: relative;
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--olive);
+  background: var(--ivory);
+  transform: rotate(45deg);
+}
+
+.timeline__art {
+  grid-area: art;
+  display: block;
+  width: var(--art);
+  aspect-ratio: 10 / 9;
+}
+
+.timeline__art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.timeline__text {
+  grid-area: text;
 }
 
 .timeline__title {
@@ -215,25 +292,111 @@
   line-height: 1.2;
 }
 
-.timeline__place {
-  margin: 0.2rem 0 0;
+.timeline__desc {
+  margin: 0.45rem 0 0;
   font-style: italic;
+  font-size: 1.0625rem;
+  line-height: 1.5;
   color: var(--taupe-dark);
+  text-wrap: pretty;
 }
 
-.timeline__item + .timeline__item::before {
-  content: "";
-  display: block;
-  width: 1px;
-  height: 1.75rem;
-  margin: -1.25rem auto 0.75rem;
-  background: var(--taupe);
+/* Lieu de l'étape : petite mention en capitales, sous la description */
+.timeline__place {
+  margin: 0.6rem 0 0;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 0.6875rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: var(--olive);
+}
+
+/* Smartphone : le filet passe à gauche, l'horaire rejoint l'intitulé */
+@media (max-width: 39.99rem) {
+  .timeline {
+    --art: clamp(5.25rem, 26vw, 6.5rem);
+  }
+
+  .timeline__item {
+    /* Colonnes de largeur fixe : la frise reste centrée et les repères alignés */
+    grid-template-columns: 0.75rem var(--art) minmax(0, 14.5rem);
+    justify-content: center;
+    grid-template-areas:
+      "mark art time"
+      "mark art text";
+    grid-template-rows: auto auto;
+    column-gap: 1rem;
+    row-gap: 0.3rem;
+  }
+
+  .timeline__mark { grid-row: 1 / span 2; }
+  .timeline__art { grid-row: 1 / span 2; }
+  .timeline__time { justify-self: start; align-self: end; }
+  .timeline__text { align-self: start; }
+
+  /* Textes plus longs : l'illustration s'aligne en haut, à côté de l'intitulé */
+  .timeline__art,
+  .timeline__mark { align-self: start; margin-top: 0.4rem; }
+  .timeline__mark { margin-top: calc(0.4rem + var(--art) * 0.45); }
+
+  .timeline__title {
+    font-size: 1.3rem;
+  }
+
+  .timeline__desc {
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+
+  .timeline__place {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+  }
+}
+
+/* Apparition au défilement (activée par js/timeline.js) */
+.timeline--animated .timeline__mark {
+  opacity: 0;
+  transform: rotate(45deg) scale(0.3);
+  transition: opacity 600ms var(--ease-out), transform 900ms var(--ease-out), background-color 900ms var(--ease-out);
+}
+
+.timeline--animated .timeline__art {
+  opacity: 0;
+  transform: translateY(0.9rem) scale(0.97);
+  transition: opacity 1400ms var(--ease-out) 150ms, transform 1800ms var(--ease-out) 150ms;
+}
+
+.timeline--animated .timeline__time,
+.timeline--animated .timeline__text {
+  opacity: 0;
+  transform: translateY(0.6rem);
+  transition: opacity 1100ms var(--ease-out) 450ms, transform 1300ms var(--ease-out) 450ms;
+}
+
+.timeline--animated .timeline__text {
+  transition-delay: 600ms;
+}
+
+.timeline--animated .is-visible .timeline__mark {
+  opacity: 1;
+  transform: rotate(45deg) scale(1);
+  background-color: var(--champagne);
+}
+
+.timeline--animated .is-visible .timeline__art,
+.timeline--animated .is-visible .timeline__time,
+.timeline--animated .is-visible .timeline__text {
+  opacity: 1;
+  transform: none;
 }
 
 /* ---------- Lieu ---------- */
 .place__art {
   display: block;
-  width: min(100%, 28rem);
+  width: min(100%, 32rem);
   margin: 0 auto 2.5rem;
 }
 
@@ -266,6 +429,13 @@
 
 .place__access dd {
   margin: 0.2rem 0 0;
+  text-wrap: balance;
+}
+
+/* Information à venir : en italique, plus discrète */
+.place__pending {
+  font-style: italic;
+  color: var(--taupe-dark);
 }
 
 /* ---------- Réponse (RSVP) ---------- */
@@ -292,8 +462,7 @@
   min-width: 0;
 }
 
-.field > label,
-.field > legend {
+.field > label {
   padding: 0;
   font-family: var(--font-sans);
   font-weight: 300;
@@ -303,38 +472,76 @@
   color: var(--taupe-dark);
 }
 
-.field > legend {
-  margin-bottom: 0.4rem;
-}
-
+/* Champs : cadre fin, fond taupe translucide qui laisse voir le grain du papier,
+   angles à peine arrondis. Pas de verre dépoli, pas d'ombre portée. */
 .field input[type="text"],
-.field input[type="number"],
+.field select,
 .field textarea {
   width: 100%;
-  padding: 0.6rem 0;
-  border: 0;
-  border-bottom: 1px solid var(--taupe);
-  border-radius: 0;
-  background: transparent;
+  min-height: 3.25rem; /* cible tactile confortable */
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(164, 154, 139, 0.6); /* --taupe */
+  border-radius: 3px;
+  background-color: rgba(164, 154, 139, 0.09);
   color: var(--anthracite);
   font: inherit;
   font-size: 1.125rem; /* ≥ 16 px : évite le zoom automatique sur iPhone */
-  transition: border-color 400ms var(--ease-out);
+  line-height: 1.4;
+  transition: border-color 300ms var(--ease-out), background-color 300ms var(--ease-out),
+    box-shadow 300ms var(--ease-out);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--taupe);
+  font-style: italic;
 }
 
 .field textarea {
   resize: vertical;
 }
 
+/* Listes déroulantes : flèche fine dessinée, à la place de celle du système */
+.field select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%236F665A' stroke-width='1.1'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 0.75rem auto;
+  cursor: pointer;
+}
+
+/* Tant que rien n'est choisi, l'invite reste en teinte discrète */
+.field select:invalid {
+  color: var(--taupe-dark);
+  font-style: italic;
+}
+
+.field select option {
+  color: var(--anthracite);
+  font-style: normal;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--taupe);
+}
+
+/* Sélection : la teinte se réchauffe (champagne) et le cadre passe à l'olive */
 .field input:focus,
+.field select:focus,
 .field textarea:focus {
   outline: none;
-  border-bottom-color: var(--olive);
-  box-shadow: 0 1px 0 0 var(--olive);
+  border-color: var(--olive);
+  background-color: rgba(214, 198, 172, 0.22); /* --champagne */
+  box-shadow: 0 0 0 1px rgba(83, 91, 73, 0.35);
 }
 
 .field [aria-invalid="true"] {
-  border-bottom-color: #8A3B2E;
+  border-color: #8A3B2E;
 }
 
 .field__error {
@@ -348,27 +555,6 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
-}
-
-.choices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 2rem;
-}
-
-.choices label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 1.125rem;
-  cursor: pointer;
-}
-
-.choices input {
-  width: 1.1rem;
-  height: 1.1rem;
-  margin: 0;
-  accent-color: var(--olive);
 }
 
 .rsvp__when-yes {
@@ -442,18 +628,13 @@
   border-top: 1px solid color-mix(in srgb, var(--champagne) 70%, transparent);
 }
 
-.footer__monogram {
-  --monogram-size: 6.5rem;
+.footer__crest {
+  width: 7rem;
+  margin-inline: auto;
 }
 
 .footer__date {
   font-size: 0.875rem;
-}
-
-.footer__contact {
-  margin: 0.5rem 0 0;
-  font-size: 1rem;
-  color: var(--taupe-dark);
 }
 
 .noscript {

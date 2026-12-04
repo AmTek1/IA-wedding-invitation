@@ -47,9 +47,10 @@ IA-wedding-invitation/
 │   │   ├── countdown.js       décompte, états avant / jour J / après
 │   │   ├── calendar.js        « Ajouter à mon agenda » (.ics + Google Agenda)
 │   │   ├── motion.js          révélations au défilement, apparitions séquentielles, parallaxe légère
-│   │   └── rsvp.js            validation, anti-spam, états, envoi
+│   │   ├── rsvp.js            validation, anti-spam, états, envoi
+│   │   └── timeline.js        frise du programme : filet déroulé au défilement, étapes révélées
 │   ├── content/
-│   │   ├── config.js          date, endpoint RSVP, contact, langues
+│   │   ├── config.js          date, endpoint RSVP, langues
 │   │   ├── en.js              textes anglais (le français est dans le HTML)
 │   │   └── fr.js              textes français utilisés par le JS (messages du formulaire)
 │   ├── assets/
@@ -61,6 +62,9 @@ IA-wedding-invitation/
 ├── assets-src/                images sources haute définition (non publiées ; ou hors dépôt si lourdes)
 ├── tools/
 │   ├── grade-watercolor.swift harmonisation colorimétrique des aquarelles (Core Image)
+│   ├── paint-edges.swift      bords peints en lavis humide, dans l'image (PNG avec transparence)
+│   ├── crest-alpha.swift      détourage de l'écusson peint (fond de papier → transparent)
+│   ├── illustration-alpha.swift détourage des pictogrammes aquarelle du programme
 │   ├── optimize-images.sh     versions web AVIF + JPEG avec sips
 │   └── rsvp-apps-script.gs    script Google à coller dans le tableur des réponses
 ├── docs/

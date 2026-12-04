@@ -38,3 +38,10 @@ Vérification possible de votre côté : ouvrir l'URL dans un navigateur doit af
 - Si vous modifiez le script plus tard : **Déployer → Gérer les déploiements → modifier → Version : nouvelle version**. L'URL reste la même.
 - Les réponses arrivent avec la date, le nom, la présence, le nombre d'adultes et d'enfants, le régime ou les allergies, le message et la langue utilisée.
 - Pour être prévenu à chaque réponse : dans le tableur, **Outils → Règles de notification**.
+
+## En cas de problème
+
+**« Impossible d'ouvrir le fichier pour le moment » en ouvrant Apps Script.** Ce message apparaît presque toujours quand plusieurs comptes Google sont connectés dans le même navigateur : Apps Script s'ouvre avec le compte par défaut, qui n'a pas accès au tableur.
+
+- **Solution simple :** ouvrez une fenêtre de navigation privée, connectez-vous **uniquement** avec le compte du mariage, ouvrez le tableur, puis **Extensions → Apps Script**.
+- **Autre solution :** dans cette même fenêtre, allez sur <https://script.google.com>, cliquez sur **Nouveau projet** et collez le script. Dans la ligne `const SPREADSHEET_ID = "";`, placez entre les guillemets l'identifiant du tableur : la partie de son adresse située entre `/d/` et `/edit`. Enregistrez, puis reprenez à l'étape 3.

@@ -13,6 +13,10 @@
   --sage: #9AA58A;
   --winter-sky: #C9D0D2;
 
+  /* Doré antique des initiales de l'écusson : prénoms des mariés (grands corps uniquement) */
+  --gold-deep: #8A6831;    /* 4,6:1 sur l'ivoire */
+  --gold: #A27C3C;         /* 3,4:1 : réservé aux titres de grande taille */
+
   /* Polices (déclarées dans fonts.css) */
   --font-serif: "EB Garamond", Garamond, "Times New Roman", serif;   /* textes, capitales */
   --font-sans: "Jost", "Helvetica Neue", Arial, sans-serif;          /* informations pratiques */

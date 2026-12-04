@@ -14,20 +14,30 @@
 }
 
 /* Prénoms calligraphiés */
+/* Prénoms : calligraphie, dans le doré antique des initiales de l'écusson.
+   Le dégradé est à peine perceptible : il rappelle la dorure posée à la main. */
 .names {
   margin: 0;
   font-family: var(--font-script);
   font-weight: 400;
   font-size: clamp(3rem, 11vw, 5.5rem);
   line-height: 1.05;
-  color: var(--anthracite);
+  color: var(--gold-deep);
+}
+
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .names {
+    background-image: linear-gradient(100deg, var(--gold-deep) 0%, var(--gold) 38%, #8F6C34 64%, #9A763A 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 .names__amp {
   display: block;
   font-size: 0.55em;
   line-height: 1;
-  color: var(--olive);
 }
 
 /* Information pratique en capitales serif espacées */
