@@ -461,6 +461,14 @@
   color: var(--anthracite);
 }
 
+/* Repères principaux du lieu : un peu plus grands et en gras */
+.section--place > .eyebrow,
+.place__access .place__reception dt,
+.place__access .place__dress dt {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
 /* Mini séparateur avant le cocktail et le dress code : le motif du site (filets et losange), en réduit */
 .place__reception::before,
 .place__dress::before {
@@ -468,7 +476,7 @@
   display: block;
   width: 4.5rem;
   height: 8px;
-  margin: 0.75rem auto 1.5rem;
+  margin: 2.5rem auto 2.25rem;
   background: var(--taupe);
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 8'%3E%3Cpath d='M0 4h28M44 4h28' stroke='%23000'/%3E%3Cpath d='M36 1l3 3-3 3-3-3z' fill='none' stroke='%23000'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 8'%3E%3Cpath d='M0 4h28M44 4h28' stroke='%23000'/%3E%3Cpath d='M36 1l3 3-3 3-3-3z' fill='none' stroke='%23000'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
@@ -508,12 +516,6 @@
 
 /* Note chaleureuse du dress code */
 .place__note {
-  font-style: italic;
-  color: var(--taupe-dark);
-}
-
-/* Information à venir : en italique, plus discrète */
-.place__pending {
   font-style: italic;
   color: var(--taupe-dark);
 }
