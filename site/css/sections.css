@@ -95,6 +95,7 @@
 .hero__art  { --paint: url("../assets/img/mairie-facade-lavis-640.avif"); }
 .place__art { --paint: url("../assets/img/mairie-jardin-lavis-640.avif"); }
 .place__art--salon { --paint: url("../assets/img/salon-cocktail-640.avif"); }
+.place__art--dress { --paint: url("../assets/img/dress-code-640.avif"); }
 
 .hero__text {
   display: grid;
@@ -460,8 +461,9 @@
   color: var(--anthracite);
 }
 
-/* Mini séparateur avant le cocktail : le motif du site (filets et losange), en réduit */
-.place__reception::before {
+/* Mini séparateur avant le cocktail et le dress code : le motif du site (filets et losange), en réduit */
+.place__reception::before,
+.place__dress::before {
   content: "";
   display: block;
   width: 4.5rem;
@@ -472,7 +474,7 @@
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 8'%3E%3Cpath d='M0 4h28M44 4h28' stroke='%23000'/%3E%3Cpath d='M36 1l3 3-3 3-3-3z' fill='none' stroke='%23000'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
-/* Aquarelle du salon : entre l'intitulé « Cocktail » et son adresse */
+/* Aquarelles du salon et du dress code : entre l'intitulé et le texte */
 .place__access .place__salon {
   margin: 0.75rem 0 1rem;
 }
@@ -500,6 +502,12 @@
 
 .place__alt-lead {
   font-size: 0.95rem;
+  font-style: italic;
+  color: var(--taupe-dark);
+}
+
+/* Note chaleureuse du dress code */
+.place__note {
   font-style: italic;
   color: var(--taupe-dark);
 }
