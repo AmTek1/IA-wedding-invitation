@@ -491,6 +491,11 @@
   margin: 0 auto;
 }
 
+/* Aquarelle du dress code : un peu plus petite que celles des lieux */
+.place__salon .place__art--dress {
+  width: min(72%, 23rem);
+}
+
 /* Apparition au défilement, dans l'esprit de la frise du programme */
 .reveal-ready [data-reveal] {
   opacity: 0;
