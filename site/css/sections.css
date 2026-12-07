@@ -461,12 +461,16 @@
   color: var(--anthracite);
 }
 
-/* Repères principaux du lieu : un peu plus grands et en gras */
-.section--place > .eyebrow,
+/* Repères principaux du lieu : même police, lettres un peu plus espacées */
+.section--place > .eyebrow {
+  letter-spacing: 0.46em;
+  text-indent: 0.46em;
+}
+
 .place__access .place__reception dt,
 .place__access .place__dress dt {
-  font-size: 0.875rem;
-  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em; /* recentre optiquement malgré l'espace final */
 }
 
 /* Mini séparateur avant le cocktail et le dress code : le motif du site (filets et losange), en réduit */
